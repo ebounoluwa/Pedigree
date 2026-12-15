@@ -26,6 +26,10 @@ exports.MESSAGES = {
         INFO_NOT_FOUND: 'Informations non trouvé',
         LINK_NOT_FOUND: 'Lien non modifié',
     },
+    FAMILY: {
+        CREATED: 'Famille créer avec succès',
+        EXISTS: 'Cette famille existe Déja',
+    },
     COMMON: {
         INTERNAL_ERROR: 'Erreur interne du serveur',
         NOT_FOUND: 'Route introuvable',

@@ -19,3 +19,22 @@ exports.setFamilyCreator = (family, creatorId) =>
  */
 exports.findFamilyByNameAndId = (familyName, familyId, select = {}) =>
     Family.findOne({ family_name: familyName, _id: familyId }).select(select).lean();
+
+/**
+ * Recherche une famille correspondant aux attributs fournis avec la projection fournie.
+ */
+exports.findFamilyByAttributes = (attributes, select = {}) =>
+    Family.findOne(attributes).select(select).lean();
+
+/**
+ * Liste toutes les familles avec la projection fournie.
+ */
+exports.findFamilies = (select = {}) => Family.find().select(select).lean();
+
+/**
+ * Crée une famille puis la relit avec la projection fournie.
+ */
+exports.createFamily = async (data, select = {}) => {
+    const created = await Family.create(data);
+    return Family.findById(created._id).select(select).lean();
+};
