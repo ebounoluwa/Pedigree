@@ -97,8 +97,6 @@ exports.createMemberSchema = Joi.object({
             'any.only': `Le type de lien doit être ${TYPES_LIENS.join(', ')}`,
             'string.base': `Le type de lien doit être ${TYPES_LIENS.join(', ')}`,
         }),
-    religion_name: optionalId('La confession'),
-    famille_id: optionalId('La famille'),
 }).messages({
     'object.unknown': "Le champ {{#label}} n'est pas autorisé",
 });
@@ -123,12 +121,11 @@ exports.addAdminAsMemberSchema = Joi.object({
             'any.only': `Le genre doit être ${SEXES.join(' ou ')}`,
             'string.base': `Le genre doit être ${SEXES.join(' ou ')}`,
         }),
-    date_de_naissance: Joi.date()
-        .default(() => new Date())
-        .messages({
-            'date.base': 'La date de naissance est invalide',
-            'date.empty': 'La date de naissance est requise',
-        }),
+    date_de_naissance: Joi.date().required().messages({
+        'any.required': 'La date de naissance est requise',
+        'date.base': 'La date de naissance est invalide',
+        'date.empty': 'La date de naissance est requise',
+    }),
     religion: Joi.string()
         .valid(...RELIGIONS)
         .allow('', null)
@@ -138,14 +135,12 @@ exports.addAdminAsMemberSchema = Joi.object({
         }),
     groupe_sanguin: optionalString('Le groupe sanguin'),
     electrophorese: optionalString("L'électrophorèse"),
-    famille_id: optionalId('La famille'),
 }).messages({
     'object.unknown': "Le champ {{#label}} n'est pas autorisé",
 });
 
 exports.updateMemberSchema = Joi.object({
     ...memberUpdateFields,
-    famille_id: optionalId('La famille'),
 }).messages({
     'object.unknown': "Le champ {{#label}} n'est pas autorisé",
 });
