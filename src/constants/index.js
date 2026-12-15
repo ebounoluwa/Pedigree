@@ -9,6 +9,7 @@ const sexe = require('./sexe');
 const linkTypes = require('./link-types');
 const maritalStatuses = require('./marital-statuses');
 const religions = require('./religions');
+const rolePermissions = require('./role-permissions');
 
 module.exports = {
     ...httpStatus,
@@ -18,4 +19,5 @@ module.exports = {
     ...linkTypes,
     ...maritalStatuses,
     ...religions,
+    ...rolePermissions,
 };
