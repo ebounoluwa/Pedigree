@@ -234,7 +234,7 @@ Exemple pour une inscription :
 ```text
 Pedigree-backend/
 ├── client/                 # Front React / Vite
-├── docs/                   # Documentation d'architecture et de migration
+├── docs/                   # Documentation technique
 ├── src/
 │   ├── app.js              # Configuration Express, sans écoute du port
 │   ├── builders/           # Assemblage des payloads
@@ -504,10 +504,8 @@ Principaux codes utilisés : `200`, `201`, `400`, `401`, `403`, `404`, `409` et 
 
 | Document | Contenu |
 | --- | --- |
-| [`docs/README.md`](./docs/README.md) | Vue d'ensemble de la documentation |
-| [`docs/01-analyse-etat-actuel.md`](./docs/01-analyse-etat-actuel.md) | Diagnostic de l'architecture initiale |
-| [`docs/02-architecture-cible.md`](./docs/02-architecture-cible.md) | Architecture en couches, conventions et barrels |
-| [`docs/03-plan-de-migration.md`](./docs/03-plan-de-migration.md) | Stratégie de migration et workflow Git |
+| [`docs/README.md`](./docs/README.md) | Index de la documentation technique |
+| [`docs/architecture.md`](./docs/architecture.md) | Architecture en couches, conventions, barrels et flux d'une requête |
 | [`api_doc`](./api_doc) | Exemples de requêtes et réponses HTTP |
 
 ## 🤝 Workflow de contribution
