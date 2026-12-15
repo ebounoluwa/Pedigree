@@ -1,4 +1,4 @@
-# Pedigree — Backend
+# 🧬 Pedigree — Backend
 
 API REST de gestion et de visualisation d'arbres généalogiques familiaux. Le projet
 permet de centraliser les informations d'une famille, de rattacher des utilisateurs à
@@ -7,29 +7,29 @@ des membres et de reconstituer les liens de parenté.
 Le dépôt contient le backend **Express / MongoDB** et le client **React / Vite** dans
 le dossier [`client/`](./client).
 
-## Sommaire
+## 🗂 Sommaire
 
-- [Présentation](#présentation)
-- [Contexte](#contexte)
-- [Objectifs](#objectifs)
-- [Fonctionnalités](#fonctionnalités)
-- [Modèle métier](#modèle-métier)
-- [Stack technique](#stack-technique)
-- [Architecture](#architecture)
-- [Arborescence](#arborescence)
-- [Prérequis](#prérequis)
-- [Installation](#installation)
-- [Configuration](#configuration)
-- [Démarrage](#démarrage)
-- [Scripts disponibles](#scripts-disponibles)
-- [API](#api)
-- [Sécurité](#sécurité)
-- [Documentation](#documentation)
-- [Workflow de contribution](#workflow-de-contribution)
-- [État actuel et pistes d'amélioration](#état-actuel-et-pistes-damélioration)
-- [Licence](#licence)
+- [Présentation](#-présentation)
+- [Contexte](#-contexte)
+- [Objectifs](#-objectifs)
+- [Fonctionnalités](#-fonctionnalités)
+- [Modèle métier](#-modèle-métier)
+- [Stack technique](#-stack-technique)
+- [Architecture](#-architecture)
+- [Arborescence](#-arborescence)
+- [Prérequis](#-prérequis)
+- [Installation](#-installation)
+- [Configuration](#-configuration)
+- [Démarrage](#-démarrage)
+- [Scripts disponibles](#-scripts-disponibles)
+- [API](#-api)
+- [Sécurité](#-sécurité)
+- [Documentation](#-documentation)
+- [Workflow de contribution](#-workflow-de-contribution)
+- [État actuel et pistes d'amélioration](#-état-actuel-et-pistes-damélioration)
+- [Licence](#-licence)
 
-## Présentation
+## 🧭 Présentation
 
 **Pedigree** est une application web dédiée à la mémoire familiale et à la généalogie.
 Elle permet à une famille de disposer d'un espace numérique commun pour :
@@ -43,7 +43,7 @@ Le backend expose une API REST consommée par le client React. Il gère l'authen
 les autorisations, les règles métier, la persistance MongoDB et la construction de l'arbre
 généalogique.
 
-## Contexte
+## 🌍 Contexte
 
 La transmission orale et les documents dispersés rendent parfois difficile la conservation
 des informations familiales : filiations, alliances, dates, lieux d'origine et données
@@ -59,9 +59,9 @@ Mongoose. Il a progressivement été réorganisé en couches afin de :
 - centraliser l'accès aux données ;
 - conserver les URL et les formats de réponse attendus par le client existant.
 
-## Objectifs
+## 🎯 Objectifs
 
-### Objectifs fonctionnels
+### ✅ Objectifs fonctionnels
 
 - Permettre à un utilisateur de créer un compte et de se connecter.
 - Créer ou rejoindre une famille existante.
@@ -72,7 +72,7 @@ Mongoose. Il a progressivement été réorganisé en couches afin de :
 - Conserver les informations complémentaires utiles à la généalogie : lieux d'origine,
   statut matrimonial, profession, religion, groupe sanguin, électrophorèse et signe du fa.
 
-### Objectifs techniques
+### 🛠 Objectifs techniques
 
 - Fournir une API REST claire et stable pour le client.
 - Séparer les responsabilités selon une architecture en couches.
@@ -82,9 +82,9 @@ Mongoose. Il a progressivement été réorganisé en couches afin de :
 - Protéger les mots de passe avec Argon2id et les échanges avec des jetons JWT.
 - Faciliter la maintenance, les tests et l'ajout de nouveaux domaines métier.
 
-## Fonctionnalités
+## ✨ Fonctionnalités
 
-### Authentification et comptes
+### 🔐 Authentification et comptes
 
 - Inscription avec création ou rattachement à une famille.
 - Connexion par email et mot de passe.
@@ -94,14 +94,14 @@ Mongoose. Il a progressivement été réorganisé en couches afin de :
 - Première inscription sur une famille sans propriétaire : l'utilisateur devient
   administrateur de cette famille. Les suivants sont utilisateurs simples.
 
-### Familles
+### 👪 Familles
 
 - Création d'une famille avec nom, ethnie, pays et village.
 - Détection d'une famille déjà existante à partir de ses attributs.
 - Liste des familles enregistrées.
 - Rattachement automatique du premier propriétaire.
 
-### Membres
+### 👥 Membres
 
 - Ajout d'un membre par un administrateur.
 - Ajout de l'utilisateur courant comme membre de sa famille.
@@ -113,7 +113,7 @@ Mongoose. Il a progressivement été réorganisé en couches afin de :
 - Modification d'un membre par un administrateur.
 - Modification du profil membre de l'utilisateur courant.
 
-### Liens et arbre généalogique
+### 🌳 Liens et arbre généalogique
 
 - Création d'un lien entre un membre et un utilisateur.
 - Mise à jour du type de lien.
@@ -122,13 +122,13 @@ Mongoose. Il a progressivement été réorganisé en couches afin de :
 - Agrégation MongoDB pour reconstituer les parents, le conjoint, l'utilisateur associé et
   le lien de chaque membre.
 
-### Rôles et permissions
+### 🛡 Rôles et permissions
 
 - Catalogue des rôles et permissions exposé par l'API.
 - `ADMIN` : ajout de membres, modification, consultation détaillée, liste et arbre.
 - `USER` : inscription comme membre, consultation de la liste et de l'arbre.
 
-## Modèle métier
+## 🧩 Modèle métier
 
 Le backend s'appuie sur quatre modèles Mongoose principaux.
 
@@ -143,9 +143,9 @@ Le modèle `Membre` contient également des informations facultatives : statut m
 profession, religion, confession, groupe sanguin, électrophorèse, signe du fa et arbre
 d'appartenance.
 
-## Stack technique
+## 🧰 Stack technique
 
-### Backend
+### 🖥 Backend
 
 | Technologie | Usage |
 | --- | --- |
@@ -160,7 +160,7 @@ d'appartenance.
 | Nodemon | Rechargement en développement |
 | Concurrently | Lancement simultané du serveur et du client |
 
-### Client
+### 💻 Client
 
 | Technologie | Usage |
 | --- | --- |
@@ -171,7 +171,7 @@ d'appartenance.
 | MUI / React Bootstrap | Composants d'interface |
 | GoJS | Visualisation de l'arbre généalogique |
 
-## Architecture
+## 🏗 Architecture
 
 Le backend suit une **architecture en couches**. Les dépendances vont toujours de la
 présentation vers les données :
@@ -188,7 +188,7 @@ routes
                           └── models
 ```
 
-### Responsabilités des couches
+### 📋 Responsabilités des couches
 
 | Dossier | Responsabilité |
 | --- | --- |
@@ -208,7 +208,7 @@ routes
 | `src/config/` | Validation de l'environnement et connexion MongoDB |
 | `src/utils/` | JWT, mots de passe et utilitaires de chaînes |
 
-### Principes respectés
+### 📌 Principes respectés
 
 - Aucun contrôleur n'importe directement un modèle Mongoose.
 - Aucun service ne manipule `req` ou `res`.
@@ -218,7 +218,7 @@ routes
 - Les erreurs asynchrones sont transmises au middleware central via `asyncHandler`.
 - Les réponses d'erreur suivent un format unique.
 
-### Cycle d'une requête
+### 🔄 Cycle d'une requête
 
 Exemple pour une inscription :
 
@@ -229,7 +229,7 @@ Exemple pour une inscription :
 5. `repositories/user.repository.js` crée l'utilisateur dans MongoDB.
 6. Le contrôleur renvoie le statut HTTP et le JSON attendus.
 
-## Arborescence
+## 📁 Arborescence
 
 ```text
 Pedigree-backend/
@@ -259,7 +259,7 @@ Pedigree-backend/
 └── README.md
 ```
 
-## Prérequis
+## 📦 Prérequis
 
 - **Node.js 22 ou supérieur** : requis par `concurrently` 10 ; Mongoose 9 exige au minimum
   Node 20.19.
@@ -273,7 +273,7 @@ node --version
 npm --version
 ```
 
-## Installation
+## 🚀 Installation
 
 Depuis la racine du dépôt :
 
@@ -285,7 +285,7 @@ npm run install:all
 npm install
 ```
 
-## Configuration
+## 🔧 Configuration
 
 Créer un fichier `.env` à la racine :
 
@@ -308,7 +308,7 @@ obligatoire absente ou invalide empêche le serveur de démarrer.
 
 Le fichier `.env` est ignoré par Git. Ne jamais versionner de secret.
 
-## Démarrage
+## 🚦 Démarrage
 
 ```bash
 # Serveur + client en développement
@@ -327,7 +327,7 @@ npm run start:server
 Le serveur écoute par défaut sur `http://localhost:5000`. Les routes sont préfixées par
 `/api`.
 
-## Scripts disponibles
+## 📜 Scripts disponibles
 
 | Commande | Description |
 | --- | --- |
@@ -343,9 +343,9 @@ Le serveur écoute par défaut sur `http://localhost:5000`. Les routes sont pré
 | `npm run format:check` | Vérifie le formatage sans modifier les fichiers |
 | `npm run test` | Emplacement réservé aux tests automatisés |
 
-## API
+## 🔌 API
 
-### Convention générale
+### 📏 Convention générale
 
 - URL de base : `http://localhost:5000/api`
 - Format : JSON
@@ -353,7 +353,7 @@ Le serveur écoute par défaut sur `http://localhost:5000`. Les routes sont pré
 - Jeton obtenu via `POST /api/auth/connexion`
 - Durée de validité du jeton : **12 heures**
 
-### Authentification et familles
+### 🔑 Authentification et familles
 
 | Méthode | Route | Accès | Description |
 | --- | --- | --- | --- |
@@ -362,7 +362,7 @@ Le serveur écoute par défaut sur `http://localhost:5000`. Les routes sont pré
 | `POST` | `/api/auth/connexion` | Public | Se connecter et obtenir un jeton |
 | `GET` | `/api/utils/familyList` | Authentifié | Lister les familles |
 
-### Utilisateurs, liens et rôles
+### 👤 Utilisateurs, liens et rôles
 
 | Méthode | Route | Accès | Description |
 | --- | --- | --- | --- |
@@ -375,7 +375,7 @@ Le serveur écoute par défaut sur `http://localhost:5000`. Les routes sont pré
 | `GET` | `/api/utils/recuperer/:sexe` | Authentifié | Membres de la famille filtrés par sexe |
 | `GET` | `/api/tree/generation` | Authentifié | Arbre généalogique de la famille |
 
-### Membres
+### 👥 Membres
 
 | Méthode | Route | Accès | Description |
 | --- | --- | --- | --- |
@@ -389,7 +389,7 @@ Le serveur écoute par défaut sur `http://localhost:5000`. Les routes sont pré
 | `PUT` | `/api/admin/member/modify-profile-admin` | Admin | Modifier le profil membre de l'admin |
 | `GET` | `/api/admin/member/details/:id` | Admin | Détails d'un membre par identifiant |
 
-### Exemple : créer une famille
+### 🏡 Exemple : créer une famille
 
 ```http
 POST /api/auth/create
@@ -408,7 +408,7 @@ Content-Type: application/json
 Si la famille n'existe pas, la réponse contient `fam_exist: false` et l'objet `newFamille`.
 Si elle existe déjà, la réponse contient `fam_exist: true` et `idFamille`.
 
-### Exemple : inscrire un utilisateur dans une nouvelle famille
+### 📝 Exemple : inscrire un utilisateur dans une nouvelle famille
 
 ```http
 POST /api/auth/enregistrer
@@ -451,7 +451,7 @@ Le serveur relit la famille en base et détermine lui-même si l'utilisateur dev
 propriétaire. Le champ `fam_exist` reste accepté pour compatibilité mais n'est pas utilisé
 pour décider du rôle.
 
-### Exemple : connexion
+### 🔓 Exemple : connexion
 
 ```http
 POST /api/auth/connexion
@@ -473,7 +473,7 @@ GET /api/utils/profile
 Authorization: Bearer <token>
 ```
 
-### Format des erreurs
+### ❗ Format des erreurs
 
 Les erreurs sont normalisées par le middleware central :
 
@@ -488,7 +488,7 @@ Les erreurs sont normalisées par le middleware central :
 
 Principaux codes utilisés : `200`, `201`, `400`, `401`, `403`, `404`, `409` et `500`.
 
-## Sécurité
+## 🔒 Sécurité
 
 - Mots de passe hachés avec **Argon2id**.
 - Mots de passe jamais exposés par les projections publiques.
@@ -500,7 +500,7 @@ Principaux codes utilisés : `200`, `201`, `400`, `401`, `403`, `404`, `409` et 
 - Variables sensibles stockées dans `.env`, ignoré par Git.
 - Dépendances vérifiables avec `npm audit`.
 
-## Documentation
+## 📚 Documentation
 
 | Document | Contenu |
 | --- | --- |
@@ -510,7 +510,7 @@ Principaux codes utilisés : `200`, `201`, `400`, `401`, `403`, `404`, `409` et 
 | [`docs/03-plan-de-migration.md`](./docs/03-plan-de-migration.md) | Stratégie de migration et workflow Git |
 | [`api_doc`](./api_doc) | Exemples de requêtes et réponses HTTP |
 
-## Workflow de contribution
+## 🤝 Workflow de contribution
 
 Le projet suit un Gitflow simplifié :
 
@@ -531,7 +531,7 @@ Règles recommandées :
 6. Vérifier `npm audit` après toute modification de dépendances.
 7. Documenter les changements d'API dans ce README ou dans `api_doc`.
 
-## État actuel et pistes d'amélioration
+## 🗺 État actuel et pistes d'amélioration
 
 Le backend est fonctionnel et organisé en couches. Les URL publiques et les formats de
 réponse du client existant sont conservés.
@@ -545,6 +545,6 @@ Pistes envisagées :
 - renforcer la gestion des conflits lors de la première inscription à une famille ;
 - ajouter une journalisation structurée et un suivi des erreurs en production.
 
-## Licence
+## 📄 Licence
 
 Le projet est déclaré sous licence **ISC** dans `package.json`.
