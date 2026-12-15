@@ -6,10 +6,12 @@ const authController = require('./auth.controller');
 const userController = require('./user.controller');
 const memberController = require('./member.controller');
 const familyController = require('./family.controller');
+const linkController = require('./link.controller');
 
 module.exports = {
     ...authController,
     ...userController,
     ...memberController,
     ...familyController,
+    ...linkController,
 };
