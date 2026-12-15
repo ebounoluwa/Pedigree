@@ -23,7 +23,11 @@ exports.listUsers = () => repositories.findUsers(views.USER_PUBLIC_VIEW);
  */
 exports.updateUserByEmail = async (email, data) => {
     const payload = await helpers.prepareUserUpdate(data);
-    const updatedUser = await repositories.updateUserByEmail(email, payload, views.USER_PUBLIC_VIEW);
+    const updatedUser = await repositories.updateUserByEmail(
+        email,
+        payload,
+        views.USER_PUBLIC_VIEW
+    );
     rules.ensureUserFound(updatedUser);
     return { message: MESSAGES.USER.UPDATED };
 };
