@@ -13,6 +13,11 @@ exports.findFamilyByNameAndId = (familyName, familyId, select = {}) =>
     Family.findOne({ family_name: familyName, _id: familyId }).select(select).lean();
 
 /**
+ * Recherche une famille par identifiant avec la projection fournie.
+ */
+exports.findFamilyById = (familyId, select = {}) => Family.findById(familyId).select(select).lean();
+
+/**
  * Recherche une famille correspondant aux attributs fournis avec la projection fournie.
  */
 exports.findFamilyByAttributes = (attributes, select = {}) =>
