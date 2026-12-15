@@ -1,6 +1,5 @@
 const mongoose = require('mongoose');
-//Definition des types de liens
-const TYPES_LIENS = ['Père', 'Mère', 'Beau-père', 'Belle-mère', 'Frère', 'Soeur', 'Beau-Frère', 'Belle-Soeur', 'Fils', 'Fille', 'Oncle', 'Tante', 'Cousin', 'Cousine', 'Grand-Père', 'Grand-Mère', 'Epouse', 'Epoux', 'Neveu', 'Nièce', 'Petit-fils', 'Petite-fille', 'Beau-fils', 'Belle-fille'];
+const { TYPES_LIENS } = require('../src/constants/link-types');
 
 // Definition du schema mongoose pour les liens des membres de la famille
 const lienSchema = new mongoose.Schema({
@@ -12,4 +11,4 @@ const lienSchema = new mongoose.Schema({
 // Exports du modèle pour l'utiliser ailleurs dans l'application
 const Lien  = mongoose.model('Lien', lienSchema)
 //Exports des types de liens pour utiliser ailleurs dans l'application
-module.exports = {TYPES_LIENS,Lien};
+module.exports = Lien;

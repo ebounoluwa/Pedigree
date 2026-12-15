@@ -1,6 +1,5 @@
 //import de Mongoose
 const mongoose = require('mongoose');
-const { TYPES_LIENS } = require('./lien');
 const family = require('./family');
  
 // Definition du schema mongoose pour les membres de la famille
