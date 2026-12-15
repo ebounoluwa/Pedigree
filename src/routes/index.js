@@ -5,5 +5,6 @@ router.use('/utils', require('./user.routes'));
 router.use('/', require('./member.routes'));
 router.use('/', require('./family.routes'));
 router.use('/', require('./link.routes'));
+router.use('/', require('./tree.routes'));
 
 module.exports = router;

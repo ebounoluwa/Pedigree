@@ -7,6 +7,7 @@ const userController = require('./user.controller');
 const memberController = require('./member.controller');
 const familyController = require('./family.controller');
 const linkController = require('./link.controller');
+const treeController = require('./tree.controller');
 
 module.exports = {
     ...authController,
@@ -14,4 +15,5 @@ module.exports = {
     ...memberController,
     ...familyController,
     ...linkController,
+    ...treeController,
 };
