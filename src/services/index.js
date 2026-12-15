@@ -8,6 +8,7 @@ const memberService = require('./member.service');
 const familyService = require('./family.service');
 const linkService = require('./link.service');
 const treeService = require('./tree.service');
+const roleService = require('./role.service');
 
 module.exports = {
     ...authService,
@@ -16,4 +17,5 @@ module.exports = {
     ...familyService,
     ...linkService,
     ...treeService,
+    ...roleService,
 };
