@@ -12,7 +12,7 @@ exports.updateLinkTypeByMemberId = (memberId, typeDeLien, select = {}) =>
     Link.findOneAndUpdate(
         { id_membre: memberId },
         { $set: { type_de_lien: typeDeLien } },
-        { new: true }
+        { new: true, runValidators: true }
     )
         .select(select)
         .lean();
