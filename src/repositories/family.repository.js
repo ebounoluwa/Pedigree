@@ -13,3 +13,9 @@ exports.setFamilyCreator = (family, creatorId) =>
         },
         { $set: { id_creator: creatorId } }
     );
+
+/**
+ * Recherche une famille par nom et identifiant avec la projection fournie.
+ */
+exports.findFamilyByNameAndId = (familyName, familyId, select = {}) =>
+    Family.findOne({ family_name: familyName, _id: familyId }).select(select).lean();

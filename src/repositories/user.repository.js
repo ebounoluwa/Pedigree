@@ -17,3 +17,16 @@ exports.createUser = async (data, select = {}) => {
     const created = await User.create(data);
     return User.findById(created._id).select(select).lean();
 };
+
+/**
+ * Liste tous les utilisateurs avec la projection fournie.
+ */
+exports.findUsers = (select = {}) => User.find().select(select).lean();
+
+/**
+ * Met à jour un utilisateur par email et le relit avec la projection fournie.
+ */
+exports.updateUserByEmail = (email, data, select = {}) =>
+    User.findOneAndUpdate({ email }, { $set: data }, { new: true, runValidators: true })
+        .select(select)
+        .lean();

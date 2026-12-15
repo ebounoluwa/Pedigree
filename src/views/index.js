@@ -3,7 +3,9 @@
  */
 
 const userView = require('./user.view');
+const familyView = require('./family.view');
 
 module.exports = {
     ...userView,
+    ...familyView,
 };

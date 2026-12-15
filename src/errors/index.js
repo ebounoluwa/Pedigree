@@ -4,8 +4,10 @@
 
 const appError = require('./app.error');
 const authErrors = require('./auth.errors');
+const userErrors = require('./user.errors');
 
 module.exports = {
     ...appError,
     ...authErrors,
+    ...userErrors,
 };

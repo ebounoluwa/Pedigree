@@ -8,6 +8,12 @@ exports.MESSAGES = {
         INVALID_TOKEN: 'Jeton invalide',
         UNAUTHORIZED: 'Accès refusé. Aucun jeton valide fourni',
     },
+    USER: {
+        NOT_FOUND: 'Utilisateur non trouvé',
+        UPDATED: 'Utilisateur modifié avec succès',
+        FAMILY_NOT_FOUND: 'Famille introuvable',
+        FAMILY_OWNER_NOT_FOUND: 'Propriétaire de famille introuvable',
+    },
     COMMON: {
         INTERNAL_ERROR: 'Erreur interne du serveur',
         NOT_FOUND: 'Route introuvable',
