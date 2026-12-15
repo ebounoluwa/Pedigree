@@ -1,5 +1,5 @@
 const Joi = require('joi');
-const { SEXES, TYPES_LIENS, MARITAL_STATUSES, RELIGIONS } = require('../constants');
+const constants = require('../constants');
 
 const optionalId = (label) => {
     return Joi.string()
@@ -21,21 +21,21 @@ const memberUpdateFields = {
     nom: optionalString('Le nom'),
     prenom: optionalString('Le prénom'),
     sexe: Joi.string()
-        .valid(...SEXES)
+        .valid(...constants.SEXES)
         .messages({
-            'any.only': `Le genre doit être ${SEXES.join(' ou ')}`,
-            'string.base': `Le genre doit être ${SEXES.join(' ou ')}`,
+            'any.only': `Le genre doit être ${constants.SEXES.join(' ou ')}`,
+            'string.base': `Le genre doit être ${constants.SEXES.join(' ou ')}`,
         }),
     date_de_naissance: Joi.date().messages({
         'date.base': 'La date de naissance est invalide',
         'date.empty': 'La date de naissance est requise',
     }),
     statut_matrimonial: Joi.string()
-        .valid(...MARITAL_STATUSES)
+        .valid(...constants.MARITAL_STATUSES)
         .allow('', null)
         .messages({
-            'any.only': `Le statut matrimonial doit être ${MARITAL_STATUSES.join(', ')}`,
-            'string.base': `Le statut matrimonial doit être ${MARITAL_STATUSES.join(', ')}`,
+            'any.only': `Le statut matrimonial doit être ${constants.MARITAL_STATUSES.join(', ')}`,
+            'string.base': `Le statut matrimonial doit être ${constants.MARITAL_STATUSES.join(', ')}`,
         }),
     id_conjoint: optionalId("L'identifiant du conjoint"),
     id_pere: optionalId("L'identifiant du père"),
@@ -48,11 +48,11 @@ const memberUpdateFields = {
     electrophorese: optionalString("L'électrophorèse"),
     id_arbre: optionalId("L'identifiant de l'arbre"),
     type_de_lien: Joi.string()
-        .valid(...TYPES_LIENS)
+        .valid(...constants.TYPES_LIENS)
         .allow('', null)
         .messages({
-            'any.only': `Le type de lien doit être ${TYPES_LIENS.join(', ')}`,
-            'string.base': `Le type de lien doit être ${TYPES_LIENS.join(', ')}`,
+            'any.only': `Le type de lien doit être ${constants.TYPES_LIENS.join(', ')}`,
+            'string.base': `Le type de lien doit être ${constants.TYPES_LIENS.join(', ')}`,
         }),
 };
 
@@ -69,12 +69,12 @@ exports.createMemberSchema = Joi.object({
         'string.base': 'Le prénom est requis',
     }),
     sexe: Joi.string()
-        .valid(...SEXES)
+        .valid(...constants.SEXES)
         .required()
         .messages({
             'any.required': 'Le genre est requis',
-            'any.only': `Le genre doit être ${SEXES.join(' ou ')}`,
-            'string.base': `Le genre doit être ${SEXES.join(' ou ')}`,
+            'any.only': `Le genre doit être ${constants.SEXES.join(' ou ')}`,
+            'string.base': `Le genre doit être ${constants.SEXES.join(' ou ')}`,
         }),
     date_de_naissance: Joi.date().required().messages({
         'any.required': 'La date de naissance est requise',
@@ -92,12 +92,12 @@ exports.createMemberSchema = Joi.object({
         'string.base': 'Votre électrophorèse est requise',
     }),
     type_de_lien: Joi.string()
-        .valid(...TYPES_LIENS)
+        .valid(...constants.TYPES_LIENS)
         .required()
         .messages({
             'any.required': 'Le type de lien est requis',
-            'any.only': `Le type de lien doit être ${TYPES_LIENS.join(', ')}`,
-            'string.base': `Le type de lien doit être ${TYPES_LIENS.join(', ')}`,
+            'any.only': `Le type de lien doit être ${constants.TYPES_LIENS.join(', ')}`,
+            'string.base': `Le type de lien doit être ${constants.TYPES_LIENS.join(', ')}`,
         }),
 });
 
@@ -114,12 +114,12 @@ exports.addAdminAsMemberSchema = Joi.object({
         'string.base': 'Le prénom est requis',
     }),
     sexe: Joi.string()
-        .valid(...SEXES)
+        .valid(...constants.SEXES)
         .required()
         .messages({
             'any.required': 'Le genre est requis',
-            'any.only': `Le genre doit être ${SEXES.join(' ou ')}`,
-            'string.base': `Le genre doit être ${SEXES.join(' ou ')}`,
+            'any.only': `Le genre doit être ${constants.SEXES.join(' ou ')}`,
+            'string.base': `Le genre doit être ${constants.SEXES.join(' ou ')}`,
         }),
     date_de_naissance: Joi.date().required().messages({
         'any.required': 'La date de naissance est requise',
@@ -127,11 +127,11 @@ exports.addAdminAsMemberSchema = Joi.object({
         'date.empty': 'La date de naissance est requise',
     }),
     religion: Joi.string()
-        .valid(...RELIGIONS)
+        .valid(...constants.RELIGIONS)
         .allow('', null)
         .messages({
-            'any.only': `La religion doit être ${RELIGIONS.join(', ')}`,
-            'string.base': `La religion doit être ${RELIGIONS.join(', ')}`,
+            'any.only': `La religion doit être ${constants.RELIGIONS.join(', ')}`,
+            'string.base': `La religion doit être ${constants.RELIGIONS.join(', ')}`,
         }),
     groupe_sanguin: optionalString('Le groupe sanguin'),
     electrophorese: optionalString("L'électrophorèse"),
@@ -152,12 +152,12 @@ exports.memberIdParamsSchema = Joi.object({
 
 exports.memberSexeParamsSchema = Joi.object({
     sexe: Joi.string()
-        .valid(...SEXES)
+        .valid(...constants.SEXES)
         .required()
         .messages({
             'any.required': 'Le genre est requis',
-            'any.only': `Le genre doit être ${SEXES.join(' ou ')}`,
+            'any.only': `Le genre doit être ${constants.SEXES.join(' ou ')}`,
             'string.empty': 'Le genre est requis',
-            'string.base': `Le genre doit être ${SEXES.join(' ou ')}`,
+            'string.base': `Le genre doit être ${constants.SEXES.join(' ou ')}`,
         }),
 });

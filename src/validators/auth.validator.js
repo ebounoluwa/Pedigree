@@ -1,8 +1,8 @@
 const Joi = require('joi');
-const { SEXES } = require('../constants');
-const { createFamilySchema } = require('./family.validator');
+const constants = require('../constants');
+const familyValidator = require('./family.validator');
 
-const newFamilySchema = createFamilySchema.keys({
+const newFamilySchema = familyValidator.createFamilySchema.keys({
     _id: Joi.string().allow('', null),
 });
 
@@ -24,10 +24,10 @@ exports.registerSchema = Joi.object({
         'string.base': "L'email est requis",
     }),
     sexe: Joi.string()
-        .valid(...SEXES)
+        .valid(...constants.SEXES)
         .messages({
-            'any.only': `Le genre doit être ${SEXES.join(' ou ')}`,
-            'string.base': `Le genre doit être ${SEXES.join(' ou ')}`,
+            'any.only': `Le genre doit être ${constants.SEXES.join(' ou ')}`,
+            'string.base': `Le genre doit être ${constants.SEXES.join(' ou ')}`,
         }),
     date_de_naissance: Joi.date().required().messages({
         'any.required': 'La date de naissance est requise',

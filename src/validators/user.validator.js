@@ -1,5 +1,5 @@
 const Joi = require('joi');
-const { ROLES, SEXES } = require('../constants');
+const constants = require('../constants');
 
 exports.updateUserSchema = Joi.object({
     nom: Joi.string().messages({
@@ -16,16 +16,16 @@ exports.updateUserSchema = Joi.object({
         'string.base': "L'email doit être une chaîne de caractères",
     }),
     role: Joi.string()
-        .valid(...Object.values(ROLES))
+        .valid(...Object.values(constants.ROLES))
         .messages({
-            'any.only': `Le rôle doit être ${Object.values(ROLES).join(' ou ')}`,
-            'string.base': `Le rôle doit être ${Object.values(ROLES).join(' ou ')}`,
+            'any.only': `Le rôle doit être ${Object.values(constants.ROLES).join(' ou ')}`,
+            'string.base': `Le rôle doit être ${Object.values(constants.ROLES).join(' ou ')}`,
         }),
     sexe: Joi.string()
-        .valid(...SEXES)
+        .valid(...constants.SEXES)
         .messages({
-            'any.only': `Le genre doit être ${SEXES.join(' ou ')}`,
-            'string.base': `Le genre doit être ${SEXES.join(' ou ')}`,
+            'any.only': `Le genre doit être ${constants.SEXES.join(' ou ')}`,
+            'string.base': `Le genre doit être ${constants.SEXES.join(' ou ')}`,
         }),
     date_de_naissance: Joi.date().messages({
         'date.base': 'La date de naissance est invalide',
