@@ -1,5 +1,4 @@
 const User = require('../models/user/user');
-const ObjectId = require('mongodb').ObjectId;
 const jwt = require('jsonwebtoken'); 
 const bcrypt = require('bcryptjs');
 const Roles =  require("../models/user/roles.js");
@@ -66,33 +65,6 @@ const enregistrerUtilisateur = async (req, res) => {
   }
 };
 
-// Fonction pour afficher tous les utilisateurs
-const getTousUtilisateurs = async (req, res) => {
-  try {
-    const utilisateurs = await User.find();
-    res.status(201).json(utilisateurs);
-  } catch (err) {
-    res.status(400).json({ message: err.message });
-  }
-};
-
-// Fonction pour modifier un utilisateur Par Email
-const modifierUtilisateurParEmail = async (req, res) => {
-  try {
-    // console.log(req.params.email);
-    // console.log(req.body);
-    const utilisateurModifie = await User.updateOne({"email":req.params.email}, {$set:req.body});
-    // console.log(utilisateurModifie);
-    if(!utilisateurModifie) {
-      return res.status(400).json({ message: "Utilisateur non trouvé" });
-    }
-    res.status(201).json({ message: "Utilisateur modifié avec succès" });
-  }
-  catch (err) {
-    res.status(400).json({ message: "Erreur de modification"});
-  }
-};
-
 //Fonction pour connecter un utilisateur 
 const connecterUtilisateur = async (req, res) => {
   try {
@@ -145,36 +117,4 @@ const generateJwt= (identity) =>{
   }
 };
 
-//Fonction pour obtenir les infos du profil de l'utilisateur connecté
-const getAdminInfo = async (req, res) => {
-  try {
-    const idUtilisateur = req.user.identity._id;
-    const user = await User.findById(idUtilisateur);
-    const nom_de_famille = user.nom;
-    const fam = await Family.findOne({family_name: nom_de_famille, _id: user.id_famille});
-    const idCreator = fam.id_creator;
-    const creator = await User.findById(idCreator);
-    if(!user) {
-      return res.status(400).json({ message: "Utilisateur non trouvé"});
-    }
-    res.status(200).json(creator);
-  } catch (err) {
-    res.status(400).json({ message: "Erreur lors de la recupération du profil"});
-  }
-}
-
-const getProfile = async (req, res) => {
-  try {
-    const idUtilisateur = req.user.identity._id;
-    const user = await User.findById(idUtilisateur);
-    if(!user) {
-      return res.status(400).json({ message: "Utilisateur non trouvé"});
-    }
-    res.status(200).json({user});
-  }
-  catch (err)
-  {
-    res.status(400).json({ message: "Erreur lors de la recupération du profil"});
-  }
-}
-module.exports = { enregistrerUtilisateur, getTousUtilisateurs, modifierUtilisateurParEmail, connecterUtilisateur, getProfile, getAdminInfo };
+module.exports = { enregistrerUtilisateur, connecterUtilisateur };
