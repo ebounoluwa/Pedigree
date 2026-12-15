@@ -153,7 +153,7 @@ réponse JSON { success: false, statusCode, message, data: null }
 Chaque dossier de couche expose un `index.js` qui réexporte ses modules et sert de point
 d'entrée unique : `config`, `constants`, `errors`, `middlewares`, `models`, `validators`,
 `controllers`, `services`, `rules`, `helpers`, `builders`, `views`, `repositories`, `utils`.
-`routes/index.js` monte quant à lui les routeurs de domaine sous `/api`.
+`routes/index.js` monte quant à lui les routeurs de domaine sous `/api/v1`.
 
 ```js
 // src/services/auth.service.js
@@ -240,7 +240,7 @@ Pedigree-backend/
 │   ├── middlewares/                # Auth, rôles, validation, erreurs, asyncHandler
 │   ├── models/                     # Schémas Mongoose
 │   ├── repositories/               # Accès MongoDB par domaine
-│   ├── routes/                     # Endpoints REST et montage /api
+│   ├── routes/                     # Endpoints REST et montage /api/v1
 │   ├── rules/                      # Une règle pure par fichier
 │   ├── services/                   # Cas d'usage par domaine
 │   ├── utils/                      # JWT, mots de passe, chaînes
@@ -255,7 +255,7 @@ Pedigree-backend/
 ## Flux d'une requête (exemple : inscription)
 
 ```text
-POST /api/auth/enregistrer
+POST /api/v1/auth/enregistrer
    │
    ▼
 auth.routes.js

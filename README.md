@@ -325,7 +325,7 @@ npm run start:server
 ```
 
 Le serveur écoute par défaut sur `http://localhost:5000`. Les routes sont préfixées par
-`/api`.
+`/api/v1`.
 
 ## 📜 Scripts disponibles
 
@@ -347,52 +347,52 @@ Le serveur écoute par défaut sur `http://localhost:5000`. Les routes sont pré
 
 ### 📏 Convention générale
 
-- URL de base : `http://localhost:5000/api`
+- URL de base : `http://localhost:5000/api/v1`
 - Format : JSON
 - Routes protégées : en-tête `Authorization: Bearer <token>`
-- Jeton obtenu via `POST /api/auth/connexion`
+- Jeton obtenu via `POST /api/v1/auth/connexion`
 - Durée de validité du jeton : **12 heures**
 
 ### 🔑 Authentification et familles
 
 | Méthode | Route | Accès | Description |
 | --- | --- | --- | --- |
-| `POST` | `/api/auth/create` | Public | Créer une famille ou retrouver une famille existante |
-| `POST` | `/api/auth/enregistrer` | Public | Inscrire un utilisateur et le rattacher à une famille |
-| `POST` | `/api/auth/connexion` | Public | Se connecter et obtenir un jeton |
-| `GET` | `/api/utils/familyList` | Authentifié | Lister les familles |
+| `POST` | `/api/v1/auth/create` | Public | Créer une famille ou retrouver une famille existante |
+| `POST` | `/api/v1/auth/enregistrer` | Public | Inscrire un utilisateur et le rattacher à une famille |
+| `POST` | `/api/v1/auth/connexion` | Public | Se connecter et obtenir un jeton |
+| `GET` | `/api/v1/utils/familyList` | Authentifié | Lister les familles |
 
 ### 👤 Utilisateurs, liens et rôles
 
 | Méthode | Route | Accès | Description |
 | --- | --- | --- | --- |
-| `GET` | `/api/utils/profile` | Authentifié | Profil public de l'utilisateur connecté |
-| `GET` | `/api/utils/infos` | Authentifié | Propriétaire de la famille de l'utilisateur |
-| `GET` | `/api/utils/All-accounts` | Authentifié | Lister les utilisateurs sans mot de passe |
-| `PUT` | `/api/utils/modifier/:email` | Authentifié | Modifier un utilisateur par email |
-| `GET` | `/api/utils/typesDeLien` | Authentifié | Lister les types de lien disponibles |
-| `GET` | `/api/utils/All-Permision` | Authentifié | Lister les rôles et permissions |
-| `GET` | `/api/utils/recuperer/:sexe` | Authentifié | Membres de la famille filtrés par sexe |
-| `GET` | `/api/tree/generation` | Authentifié | Arbre généalogique de la famille |
+| `GET` | `/api/v1/utils/profile` | Authentifié | Profil public de l'utilisateur connecté |
+| `GET` | `/api/v1/utils/infos` | Authentifié | Propriétaire de la famille de l'utilisateur |
+| `GET` | `/api/v1/utils/All-accounts` | Authentifié | Lister les utilisateurs sans mot de passe |
+| `PUT` | `/api/v1/utils/modifier/:email` | Authentifié | Modifier un utilisateur par email |
+| `GET` | `/api/v1/utils/typesDeLien` | Authentifié | Lister les types de lien disponibles |
+| `GET` | `/api/v1/utils/All-Permision` | Authentifié | Lister les rôles et permissions |
+| `GET` | `/api/v1/utils/recuperer/:sexe` | Authentifié | Membres de la famille filtrés par sexe |
+| `GET` | `/api/v1/tree/generation` | Authentifié | Arbre généalogique de la famille |
 
 ### 👥 Membres
 
 | Méthode | Route | Accès | Description |
 | --- | --- | --- | --- |
-| `POST` | `/api/user/member/new-member` | Authentifié | Ajouter l'utilisateur courant comme membre |
-| `GET` | `/api/user/member/user-info` | Authentifié | Informations du membre de l'utilisateur courant |
-| `PUT` | `/api/user/member/modify-profile` | Authentifié | Modifier le profil membre de l'utilisateur |
-| `GET` | `/api/user/member/tous` | Authentifié | Lister les membres de la famille |
-| `POST` | `/api/admin/member/ajouter` | Admin | Ajouter un membre à la famille |
-| `POST` | `/api/admin/member/new-member` | Admin | Ajouter l'administrateur comme membre |
-| `PUT` | `/api/admin/member/modifier/:id` | Admin | Modifier un membre par identifiant |
-| `PUT` | `/api/admin/member/modify-profile-admin` | Admin | Modifier le profil membre de l'admin |
-| `GET` | `/api/admin/member/details/:id` | Admin | Détails d'un membre par identifiant |
+| `POST` | `/api/v1/user/member/new-member` | Authentifié | Ajouter l'utilisateur courant comme membre |
+| `GET` | `/api/v1/user/member/user-info` | Authentifié | Informations du membre de l'utilisateur courant |
+| `PUT` | `/api/v1/user/member/modify-profile` | Authentifié | Modifier le profil membre de l'utilisateur |
+| `GET` | `/api/v1/user/member/tous` | Authentifié | Lister les membres de la famille |
+| `POST` | `/api/v1/admin/member/ajouter` | Admin | Ajouter un membre à la famille |
+| `POST` | `/api/v1/admin/member/new-member` | Admin | Ajouter l'administrateur comme membre |
+| `PUT` | `/api/v1/admin/member/modifier/:id` | Admin | Modifier un membre par identifiant |
+| `PUT` | `/api/v1/admin/member/modify-profile-admin` | Admin | Modifier le profil membre de l'admin |
+| `GET` | `/api/v1/admin/member/details/:id` | Admin | Détails d'un membre par identifiant |
 
 ### 🏡 Exemple : créer une famille
 
 ```http
-POST /api/auth/create
+POST /api/v1/auth/create
 Content-Type: application/json
 ```
 
@@ -411,7 +411,7 @@ Si elle existe déjà, la réponse contient `fam_exist: true` et `idFamille`.
 ### 📝 Exemple : inscrire un utilisateur dans une nouvelle famille
 
 ```http
-POST /api/auth/enregistrer
+POST /api/v1/auth/enregistrer
 Content-Type: application/json
 ```
 
@@ -454,7 +454,7 @@ pour décider du rôle.
 ### 🔓 Exemple : connexion
 
 ```http
-POST /api/auth/connexion
+POST /api/v1/auth/connexion
 Content-Type: application/json
 ```
 
@@ -469,7 +469,7 @@ La réponse contient le jeton et les informations publiques de l'utilisateur. Ut
 ensuite :
 
 ```http
-GET /api/utils/profile
+GET /api/v1/utils/profile
 Authorization: Bearer <token>
 ```
 

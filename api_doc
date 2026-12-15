@@ -1,7 +1,7 @@
 Enregistrer un Utilisateur
 
     Méthode : POST
-    URL : http://localhost:5000/api/auth/enregistrer
+    URL : http://localhost:5000/api/v1/auth/enregistrer
     Headers :
         Content-Type: application/json
     Body (raw, JSON) :
@@ -57,7 +57,7 @@ Enregistrer un Utilisateur
 Afficher Tous les Utilisateurs
 
     Méthode : GET
-    URL : http://localhost:5000/api/utils/All-accounts
+    URL : http://localhost:5000/api/v1/utils/All-accounts
     Réponse attendue :
 
     json
@@ -76,7 +76,7 @@ Afficher Tous les Utilisateurs
 Modifier un Utilisateur par Email
 
     Méthode : PUT
-    URL : http://localhost:5000/api/utils/modifier/:email
+    URL : http://localhost:5000/api/v1/utils/modifier/:email
 
         Remplace ":email" par l'email de l'utilisateur à modifier.
     Headers :
@@ -101,7 +101,7 @@ Modifier un Utilisateur par Email
 Connecter un Utilisateur
 
     Méthode : POST
-    URL : http://localhost:5000/api/auth/connexion
+    URL : http://localhost:5000/api/v1/auth/connexion
     Headers :
         Content-Type: application/json
     Body (raw, JSON) :
@@ -142,7 +142,7 @@ Connecter un Utilisateur
 Recuperer le profil d'un 'utilisateur
 
     Méthode : GET
-    URL : http://localhost:5000/api/utils/profile
+    URL : http://localhost:5000/api/v1/utils/profile
     Headers :
         Content-Type: application/json
         Authorization: Bearer [token]
@@ -166,7 +166,7 @@ Recuperer le profil d'un 'utilisateur
 Ajouter un Membre
 
     Méthode : POST
-    URL : http://localhost:5000/api/admin/member/ajouter
+    URL : http://localhost:5000/api/v1/admin/member/ajouter
     Headers :
         Content-Type: application/json
         Authorization: Bearer [token]
@@ -193,12 +193,12 @@ Ajouter un Membre
 
 Afficher Tous les Membres pour un Utilisateur
 
-    URL : http://localhost:5000/api/user/member/tous
+    URL : http://localhost:5000/api/v1/user/member/tous
     Méthode : GET
-        Sans filtre : /api/membres/tous
-        Filtrer par sexe : /api/membres/tous?sexe=Masculin
-        Filtrer par type de lien : /api/membres/tous?type_de_lien=Fils
-        Filtrer par sexe et type de lien : /api/membres/tous?sexe=Masculin&type_de_lien=Fils
+        Sans filtre : /api/v1/membres/tous
+        Filtrer par sexe : /api/v1/membres/tous?sexe=Masculin
+        Filtrer par type de lien : /api/v1/membres/tous?type_de_lien=Fils
+        Filtrer par sexe et type de lien : /api/v1/membres/tous?sexe=Masculin&type_de_lien=Fils
     Headers :
         Authorization: Bearer [token]
     Query Params :
@@ -225,7 +225,7 @@ Afficher Tous les Membres pour un Utilisateur
 Afficher un Membre par ID
 
     Méthode : GET
-    URL : http://localhost:5000/api/membres/afficher/:id
+    URL : http://localhost:5000/api/v1/membres/afficher/:id
 
         Remplace ":id" par ID du membre à afficher.
     Headers :
@@ -260,7 +260,7 @@ Afficher un Membre par ID
 Modifier un Membre par ID
 
     Méthode : PUT
-    URL : http://localhost:5000/api/admin/member/modifier/:id
+    URL : http://localhost:5000/api/v1/admin/member/modifier/:id
 
         Remplace ":id" par ID du membre à modifier.
     Headers :
@@ -286,7 +286,7 @@ Modifier un Membre par ID
 Récupérer les Membres par Sexe
 
     Méthode : GET
-    URL : http://localhost:5000/api/utils/recuperer/:sexe
+    URL : http://localhost:5000/api/v1/utils/recuperer/:sexe
         Remplace :sexe par "Homme" ou "Femme".
     Réponse attendue :
 
@@ -307,7 +307,7 @@ Récupérer les Membres par Sexe
 
 Obtenir les informations concernant les rôles et permission
   Méthode : GET
-  URL : http://localhost:5000/api/utils/All-Permision
+  URL : http://localhost:5000/api/v1/utils/All-Permision
   (pas de body nécessaire)
 
   Réponse:
