@@ -1,5 +1,5 @@
 const services = require('../services');
-const { HTTP_STATUS } = require('../constants');
+const constants = require('../constants');
 
 /**
  * Inscrit un utilisateur à partir du corps de la requête.
@@ -7,7 +7,7 @@ const { HTTP_STATUS } = require('../constants');
 exports.register = async (req, res, next) => {
     try {
         const result = await services.registerUser(req.body);
-        res.status(HTTP_STATUS.CREATED).json(result);
+        res.status(constants.HTTP_STATUS.CREATED).json(result);
     } catch (err) {
         next(err);
     }
@@ -19,7 +19,7 @@ exports.register = async (req, res, next) => {
 exports.login = async (req, res, next) => {
     try {
         const result = await services.loginUser(req.body);
-        res.status(HTTP_STATUS.OK).json(result);
+        res.status(constants.HTTP_STATUS.OK).json(result);
     } catch (err) {
         next(err);
     }

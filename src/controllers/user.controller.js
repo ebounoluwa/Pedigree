@@ -1,5 +1,5 @@
 const services = require('../services');
-const { HTTP_STATUS } = require('../constants');
+const constants = require('../constants');
 
 /**
  * Renvoie le profil public de l'utilisateur connecté.
@@ -7,7 +7,7 @@ const { HTTP_STATUS } = require('../constants');
 exports.getProfile = async (req, res, next) => {
     try {
         const user = await services.getUserProfile(req.user.identity._id);
-        res.status(HTTP_STATUS.OK).json({ user });
+        res.status(constants.HTTP_STATUS.OK).json({ user });
     } catch (err) {
         next(err);
     }
@@ -19,7 +19,7 @@ exports.getProfile = async (req, res, next) => {
 exports.getAdminInfo = async (req, res, next) => {
     try {
         const creator = await services.getAdminInfo(req.user.identity._id);
-        res.status(HTTP_STATUS.OK).json(creator);
+        res.status(constants.HTTP_STATUS.OK).json(creator);
     } catch (err) {
         next(err);
     }
@@ -31,7 +31,7 @@ exports.getAdminInfo = async (req, res, next) => {
 exports.listUsers = async (req, res, next) => {
     try {
         const users = await services.listUsers();
-        res.status(HTTP_STATUS.OK).json(users);
+        res.status(constants.HTTP_STATUS.OK).json(users);
     } catch (err) {
         next(err);
     }
@@ -43,7 +43,7 @@ exports.listUsers = async (req, res, next) => {
 exports.updateUserByEmail = async (req, res, next) => {
     try {
         const result = await services.updateUserByEmail(req.params.email, req.body);
-        res.status(HTTP_STATUS.OK).json(result);
+        res.status(constants.HTTP_STATUS.OK).json(result);
     } catch (err) {
         next(err);
     }
