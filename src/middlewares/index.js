@@ -3,15 +3,17 @@
  */
 
 const validateMiddleware = require('./validate.middleware');
-const errorNormalizerMiddleware = require('./error-normalizer.middleware');
 const errorHandlerMiddleware = require('./error-handler.middleware');
 const notFoundMiddleware = require('./not-found.middleware');
 const authMiddleware = require('./auth.middleware');
+const authorizeMiddleware = require('./authorize.middleware');
+const asyncHandlerMiddleware = require('./async-handler.middleware');
 
 module.exports = {
     ...validateMiddleware,
-    ...errorNormalizerMiddleware,
     ...errorHandlerMiddleware,
     ...notFoundMiddleware,
     ...authMiddleware,
+    ...authorizeMiddleware,
+    ...asyncHandlerMiddleware,
 };

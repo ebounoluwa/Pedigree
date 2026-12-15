@@ -1,5 +1,11 @@
-/**
- * Modèle Mongoose Family, réexporté depuis le modèle existant afin d'éviter
- * une double enregistrement tant que le code legacy coexiste.
- */
-module.exports = require('../../models/family');
+const mongoose = require('mongoose');
+
+const familySchema = new mongoose.Schema({
+    family_name: { type: String, required: true },
+    ethnicity: { type: String, required: true },
+    country: { type: String, required: true },
+    village: { type: String, required: true },
+    id_creator: { type: mongoose.Schema.Types.ObjectId, required: false },
+});
+
+module.exports = mongoose.model('Family', familySchema);
