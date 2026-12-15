@@ -29,4 +29,9 @@ const buildPublicUser = (user) => {
     return rest;
 };
 
-module.exports = { buildUserCreatePayload, buildPublicUser };
+/**
+ * Assemble le payload de mise à jour d'un utilisateur.
+ */
+const buildUserUpdatePayload = (data) => ({ ...data });
+
+module.exports = { buildUserCreatePayload, buildPublicUser, buildUserUpdatePayload };
