@@ -17,7 +17,7 @@ if (error) {
 /**
  * Expose la configuration technique validée au démarrage.
  */
-exports.env = {
+module.exports = {
     nodeEnv: value.NODE_ENV,
     port: value.PORT,
     mongoUri: value.MONGO_URI,
