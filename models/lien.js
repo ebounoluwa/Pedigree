@@ -10,5 +10,4 @@ const lienSchema = new mongoose.Schema({
 
 // Exports du modèle pour l'utiliser ailleurs dans l'application
 const Lien  = mongoose.model('Lien', lienSchema)
-//Exports des types de liens pour utiliser ailleurs dans l'application
 module.exports = Lien;
