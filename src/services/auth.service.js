@@ -10,7 +10,7 @@ const views = require('../views');
  */
 exports.registerUser = async (data) => {
     const plan = await helpers.prepareRegistration(data);
-    const user = await repositories.createUser(plan.userPayload, views.USER_PRIVATE_VIEW);
+    const user = await repositories.createUser(plan.userPayload, views.USER_PUBLIC_VIEW);
     await helpers.finalizeRegistration(plan, user);
 
     return { message: MESSAGES.AUTH.REGISTERED, fam_owner: plan.fam_owner, new_user: user };
