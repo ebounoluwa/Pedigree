@@ -1,18 +1,10 @@
 const { Family } = require('../models');
 
 /**
- * Rattache le propriétaire à une famille identifiée par son nom et sa localisation.
+ * Rattache le propriétaire à une famille identifiée par son identifiant.
  */
-exports.setFamilyCreator = (family, creatorId) =>
-    Family.updateOne(
-        {
-            family_name: family.family_name,
-            ethnicity: family.ethnicity,
-            country: family.country,
-            village: family.village,
-        },
-        { $set: { id_creator: creatorId } }
-    );
+exports.setFamilyCreator = (familyId, creatorId) =>
+    Family.updateOne({ _id: familyId }, { $set: { id_creator: creatorId } });
 
 /**
  * Recherche une famille par nom et identifiant avec la projection fournie.

@@ -10,6 +10,8 @@ exports.prepareRegistration = async (data) => {
     const famOwner = !data.fam_exist;
     const idFamille = famOwner ? data.newFamille && data.newFamille._id : data.idFamille;
 
+    const familyId = famOwner && data.newFamille ? data.newFamille._id : null;
+
     const userPayload = builders.buildUserCreatePayload({
         nom: utils.upper(data.nom),
         prenom: utils.upper(data.prenom),
@@ -21,20 +23,16 @@ exports.prepareRegistration = async (data) => {
         id_famille: idFamille,
     });
 
-    const familyPayload =
-        famOwner && data.newFamille ? builders.buildFamilyPayload(data.newFamille) : null;
-
-    return { fam_owner: famOwner, userPayload, familyPayload };
+    return { fam_owner: famOwner, userPayload, familyId };
 };
 
 /**
  * Rattache l'utilisateur créé comme propriétaire de sa famille si nécessaire.
  */
 exports.finalizeRegistration = async (plan, user) => {
-    if (plan.fam_owner && plan.familyPayload) {
-        await repositories.setFamilyCreator(plan.familyPayload, user._id);
+    if (plan.fam_owner && plan.familyId) {
+        await repositories.setFamilyCreator(plan.familyId, user._id);
     }
-    return user;
 };
 
 /**

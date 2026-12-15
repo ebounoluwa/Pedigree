@@ -104,7 +104,7 @@ exports.getUserMemberInfo = async (userId) => {
     const member = await repositories.findMemberById(user.id_membre, views.MEMBER_PUBLIC_VIEW);
     rules.ensureMemberInfoFound(member);
 
-    const details = await helpers.buildMemberDetails(member, userId);
+    const details = await helpers.buildMemberDetails(member, user);
     return { message: constants.MESSAGES.MEMBER.FOUND, details };
 };
 
@@ -115,7 +115,10 @@ exports.getMemberDetails = async (requesterId, memberId) => {
     const member = await repositories.findMemberById(memberId, views.MEMBER_PUBLIC_VIEW);
     rules.ensureMemberFound(member);
 
-    const details = await helpers.buildMemberDetails(member, requesterId);
+    const requester = await repositories.findUserById(requesterId, views.USER_PUBLIC_VIEW);
+    rules.ensureUserFound(requester);
+
+    const details = await helpers.buildMemberDetails(member, requester);
     return { message: constants.MESSAGES.MEMBER.FOUND, data: details };
 };
 

@@ -12,6 +12,7 @@ const OPTIONAL_MEMBER_FIELDS = [
     'profession',
     'religion',
     'religion_name',
+    'id_arbre',
     'signe_du_fa',
 ];
 
@@ -119,17 +120,16 @@ exports.prepareMemberUpdate = (data) => {
  */
 exports.updateMemberLink = async (memberId, typeDeLien) => {
     if (!typeDeLien) {
-        return null;
+        return;
     }
     const updatedLink = await repositories.updateLinkTypeByMemberId(memberId, typeDeLien);
     rules.ensureLinkFound(updatedLink);
-    return updatedLink;
 };
 
 /**
  * Assemble les détails d'un membre avec ses relations et son signe si nécessaire.
  */
-exports.buildMemberDetails = async (member, requesterId) => {
+exports.buildMemberDetails = async (member, requester) => {
     const details = builders.buildMemberDetails(member);
 
     const conjoint = await findMemberRelation(member.id_conjoint);
@@ -147,10 +147,7 @@ exports.buildMemberDetails = async (member, requesterId) => {
         details['mère'] = mere;
     }
 
-    const identity = await repositories.findUserById(requesterId, views.USER_PUBLIC_VIEW);
-    rules.ensureUserFound(identity);
-
-    if (isSameIdentity(identity, member)) {
+    if (isSameIdentity(requester, member)) {
         details.signe_du_fa = member.signe_du_fa;
     }
 
