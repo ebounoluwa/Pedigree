@@ -21,39 +21,35 @@ router.put(
 router.get('/user/member/tous', middlewares.authMiddleware, controllers.listFamilyMembers);
 
 // Routes membre de l'administrateur
+router.use(
+    '/admin/member',
+    middlewares.authMiddleware,
+    middlewares.authorize(constants.ROLES.ADMIN)
+);
+
 router.put(
     '/admin/member/modifier/:id',
-    middlewares.authMiddleware,
-    middlewares.authorize(constants.ROLES.ADMIN),
     middlewares.validate(validators.memberIdParamsSchema, 'params'),
     middlewares.validate(validators.updateMemberSchema),
     controllers.updateMember
 );
 router.put(
     '/admin/member/modify-profile-admin',
-    middlewares.authMiddleware,
-    middlewares.authorize(constants.ROLES.ADMIN),
     middlewares.validate(validators.updateMemberSchema),
     controllers.updateAdminMemberProfile
 );
 router.post(
     '/admin/member/ajouter',
-    middlewares.authMiddleware,
-    middlewares.authorize(constants.ROLES.ADMIN),
     middlewares.validate(validators.createMemberSchema),
     controllers.addMember
 );
 router.post(
     '/admin/member/new-member',
-    middlewares.authMiddleware,
-    middlewares.authorize(constants.ROLES.ADMIN),
     middlewares.validate(validators.addAdminAsMemberSchema),
     controllers.addAdminAsMember
 );
 router.get(
     '/admin/member/details/:id',
-    middlewares.authMiddleware,
-    middlewares.authorize(constants.ROLES.ADMIN),
     middlewares.validate(validators.memberIdParamsSchema, 'params'),
     controllers.getMemberDetails
 );
