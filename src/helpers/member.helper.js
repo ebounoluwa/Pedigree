@@ -64,18 +64,23 @@ const isSameIdentity = (identity, member) =>
     identity.prenom === member.prenom &&
     toDateString(identity.date_de_naissance) === toDateString(member.date_de_naissance);
 
+const buildMemberCriteria = (normalized) =>
+    filterDefined({
+        nom: normalized.nom,
+        prenom: normalized.prenom,
+        date_de_naissance: normalized.date_de_naissance,
+        groupe_sanguin: normalized.groupe_sanguin,
+        electrophorese: normalized.electrophorese,
+    });
+
 /**
  * Prépare la création d'un membre avec détection de doublon par sexe.
  */
 exports.prepareMemberCreation = (data, user) => {
     const normalized = normalizeMemberData(data);
     const criteria = filterDefined({
-        nom: normalized.nom,
-        prenom: normalized.prenom,
-        date_de_naissance: normalized.date_de_naissance,
+        ...buildMemberCriteria(normalized),
         sexe: normalized.sexe,
-        groupe_sanguin: normalized.groupe_sanguin,
-        electrophorese: normalized.electrophorese,
     });
 
     return {
@@ -90,13 +95,7 @@ exports.prepareMemberCreation = (data, user) => {
  */
 exports.prepareAdminSelfMember = (data, user) => {
     const normalized = normalizeMemberData(data);
-    const criteria = filterDefined({
-        nom: normalized.nom,
-        prenom: normalized.prenom,
-        date_de_naissance: normalized.date_de_naissance,
-        groupe_sanguin: normalized.groupe_sanguin,
-        electrophorese: normalized.electrophorese,
-    });
+    const criteria = buildMemberCriteria(normalized);
 
     return {
         criteria,
@@ -113,6 +112,50 @@ exports.prepareMemberUpdate = (data) => {
         memberPayload: filterDefined(memberData),
         type_de_lien,
     };
+};
+
+/**
+ * Crée un membre si aucun membre correspondant n'existe déjà.
+ */
+exports.createUniqueMember = async (plan) => {
+    const existing = await repositories.findMemberByCriteria(
+        plan.criteria,
+        views.MEMBER_PUBLIC_VIEW
+    );
+    rules.ensureMemberNotExists(existing);
+    return repositories.createMember(plan.memberPayload, views.MEMBER_PUBLIC_VIEW);
+};
+
+/**
+ * Met à jour un membre à partir d'un plan et vérifie qu'il existe.
+ */
+exports.updateMemberFromPlan = async (memberId, plan) => {
+    const updatedMember = await repositories.updateMemberById(
+        memberId,
+        plan.memberPayload,
+        views.MEMBER_PUBLIC_VIEW
+    );
+    rules.ensureMemberFound(updatedMember);
+    return updatedMember;
+};
+
+/**
+ * Rattache un membre à l'utilisateur courant.
+ */
+exports.attachMemberToUser = async (userId, memberId) => {
+    await repositories.updateUserById(
+        userId,
+        builders.buildUserMemberLinkPayload(memberId),
+        views.USER_PUBLIC_VIEW
+    );
+};
+
+/**
+ * Crée le lien entre un membre et un utilisateur.
+ */
+exports.createMemberLink = async (memberId, userId, typeDeLien) => {
+    const linkPayload = builders.buildMemberLinkPayload(memberId, userId, typeDeLien);
+    await repositories.createLink(linkPayload);
 };
 
 /**

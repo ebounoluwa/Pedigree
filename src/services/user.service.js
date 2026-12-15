@@ -7,11 +7,7 @@ const views = require('../views');
 /**
  * Récupère le profil public de l'utilisateur connecté.
  */
-exports.getUserProfile = async (userId) => {
-    const user = await repositories.findUserById(userId, views.USER_PUBLIC_VIEW);
-    rules.ensureUserFound(user);
-    return user;
-};
+exports.getUserProfile = (userId) => helpers.findUserOrThrow(userId);
 
 /**
  * Liste tous les utilisateurs sans exposer leur mot de passe.

@@ -4,6 +4,17 @@ const utils = require('../utils');
 const views = require('../views');
 
 /**
+ * Récupère un utilisateur par identifiant ou lève une erreur s'il n'existe pas.
+ */
+const findUserOrThrow = async (userId) => {
+    const user = await repositories.findUserById(userId, views.USER_PUBLIC_VIEW);
+    rules.ensureUserFound(user);
+    return user;
+};
+
+exports.findUserOrThrow = findUserOrThrow;
+
+/**
  * Prépare les données de modification d'un utilisateur, mot de passe haché si fourni.
  */
 exports.prepareUserUpdate = async (data) => {
@@ -18,8 +29,7 @@ exports.prepareUserUpdate = async (data) => {
  * Résout le propriétaire de la famille de l'utilisateur connecté.
  */
 exports.resolveAdminCreator = async (userId) => {
-    const user = await repositories.findUserById(userId, views.USER_PUBLIC_VIEW);
-    rules.ensureUserFound(user);
+    const user = await findUserOrThrow(userId);
 
     const family = await repositories.findFamilyByNameAndId(
         user.nom,
