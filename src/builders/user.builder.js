@@ -30,11 +30,6 @@ const buildPublicUser = (user) => {
 };
 
 /**
- * Assemble le payload de mise à jour d'un utilisateur.
- */
-const buildUserUpdatePayload = (data) => ({ ...data });
-
-/**
  * Assemble le payload de rattachement d'un utilisateur à un membre.
  */
 const buildUserMemberLinkPayload = (memberId) => ({ id_membre: memberId });
@@ -42,6 +37,5 @@ const buildUserMemberLinkPayload = (memberId) => ({ id_membre: memberId });
 module.exports = {
     buildUserCreatePayload,
     buildPublicUser,
-    buildUserUpdatePayload,
     buildUserMemberLinkPayload,
 };

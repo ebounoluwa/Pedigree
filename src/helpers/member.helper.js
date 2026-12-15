@@ -37,19 +37,17 @@ const normalizeMemberData = (data) => ({
 });
 
 const buildMemberCreateData = (normalized, user) =>
-    builders.buildMemberCreatePayload(
-        filterDefined({
-            nom: normalized.nom,
-            prenom: normalized.prenom,
-            sexe: normalized.sexe,
-            date_de_naissance: normalized.date_de_naissance,
-            groupe_sanguin: normalized.groupe_sanguin,
-            electrophorese: normalized.electrophorese,
-            id_user: user._id,
-            id_famille: user.id_famille,
-            ...pickOptionalFields(normalized),
-        })
-    );
+    filterDefined({
+        nom: normalized.nom,
+        prenom: normalized.prenom,
+        sexe: normalized.sexe,
+        date_de_naissance: normalized.date_de_naissance,
+        groupe_sanguin: normalized.groupe_sanguin,
+        electrophorese: normalized.electrophorese,
+        id_user: user._id,
+        id_famille: user.id_famille,
+        ...pickOptionalFields(normalized),
+    });
 
 const findMemberRelation = (memberId) => {
     if (memberId == null) {
@@ -111,7 +109,7 @@ exports.prepareAdminSelfMember = (data, user) => {
 exports.prepareMemberUpdate = (data) => {
     const { type_de_lien, ...memberData } = data;
     return {
-        memberPayload: builders.buildMemberUpdatePayload(filterDefined(memberData)),
+        memberPayload: filterDefined(memberData),
         type_de_lien,
     };
 };

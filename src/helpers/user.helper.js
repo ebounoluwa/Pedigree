@@ -1,4 +1,3 @@
-const builders = require('../builders');
 const repositories = require('../repositories');
 const rules = require('../rules');
 const utils = require('../utils');
@@ -12,7 +11,7 @@ exports.prepareUserUpdate = async (data) => {
     if (payload.mot_de_passe) {
         payload.mot_de_passe = await utils.hash(payload.mot_de_passe);
     }
-    return builders.buildUserUpdatePayload(payload);
+    return payload;
 };
 
 /**

@@ -1,14 +1,4 @@
 /**
- * Assemble le payload de création d'un membre.
- */
-const buildMemberCreatePayload = (data) => ({ ...data });
-
-/**
- * Assemble le payload de mise à jour d'un membre.
- */
-const buildMemberUpdatePayload = (data) => ({ ...data });
-
-/**
  * Assemble le payload de création du lien d'un membre à un utilisateur.
  */
 const buildMemberLinkPayload = (memberId, userId, typeDeLien) => ({
@@ -54,8 +44,6 @@ const buildMemberContact = (member) => ({
 });
 
 module.exports = {
-    buildMemberCreatePayload,
-    buildMemberUpdatePayload,
     buildMemberLinkPayload,
     buildMemberDetails,
     buildMemberContact,
