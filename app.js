@@ -3,7 +3,6 @@ const connectDB = require('./config/db');
 const app = express();
 const cors = require('cors');
 const authorization = require('./routes/authorization.js');
-const utils = require('./routes/utils.js');
 
 require('dotenv').config();
 
@@ -17,7 +16,6 @@ app.use(cors())
 
 // Routes
 app.use('/api/auth', authorization);
-app.use('/api/utils', utils);
 
 // Port d'ecoute
 const PORT = process.env.PORT || 5000;

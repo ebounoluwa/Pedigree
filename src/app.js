@@ -11,9 +11,6 @@ app.use(cors());
 // Nouvelle architecture (tranche auth)
 app.use('/api', routes);
 
-// Routes legacy des domaines pas encore refactorés
-app.use('/api/utils', require('../routes/utils'));
-
 app.use(notFound);
 app.use(errorHandler);
 
