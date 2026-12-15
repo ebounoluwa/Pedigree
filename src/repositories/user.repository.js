@@ -30,3 +30,9 @@ exports.updateUserByEmail = (email, data, select = {}) =>
     User.findOneAndUpdate({ email }, { $set: data }, { new: true, runValidators: true })
         .select(select)
         .lean();
+
+/**
+ * Met à jour un utilisateur par identifiant et le relit avec la projection fournie.
+ */
+exports.updateUserById = (id, data, select = {}) =>
+    User.findByIdAndUpdate(id, { $set: data }, { new: true }).select(select).lean();

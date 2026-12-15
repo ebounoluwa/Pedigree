@@ -18,3 +18,9 @@ exports.invalidPassword = () =>
  */
 exports.emailAlreadyExists = () =>
     new AppError(MESSAGES.AUTH.EMAIL_EXISTS, HTTP_STATUS.CONFLICT, 'AUTH_EMAIL_EXISTS');
+
+/**
+ * Fabrique l'erreur « accès interdit ».
+ */
+exports.forbidden = () =>
+    new AppError(MESSAGES.AUTH.FORBIDDEN, HTTP_STATUS.FORBIDDEN, 'AUTH_FORBIDDEN');
