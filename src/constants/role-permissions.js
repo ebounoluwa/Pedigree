@@ -1,6 +1,8 @@
+const { ROLES } = require('./roles');
+
 exports.ROLE_PERMISSIONS = [
     {
-        role: { id: 'ADMIN', name: 'Role Administrateur' },
+        role: { id: ROLES.ADMIN, name: 'Role Administrateur' },
         permissions: [
             { id: 'me_as_member', name: "s'enregister en tant que membre" },
             { id: 'add_member', name: 'ajouter un membre' },
@@ -12,7 +14,7 @@ exports.ROLE_PERMISSIONS = [
         ],
     },
     {
-        role: { id: 'USER', name: 'Role Utilisateur' },
+        role: { id: ROLES.USER, name: 'Role Utilisateur' },
         permissions: [
             { id: 'me_as_member', name: "s'enregistrer en tant que membre" },
             { id: 'tree', name: "consulter l'abre généalogique" },
