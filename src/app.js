@@ -13,7 +13,6 @@ app.use('/api', routes);
 
 // Routes legacy des domaines pas encore refactorés
 app.use('/api/utils', require('../routes/utils'));
-app.use('/api/tree', require('../routes/treefamilyRoutes'));
 
 app.use(notFound);
 app.use(errorHandler);

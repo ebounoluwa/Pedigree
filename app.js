@@ -4,7 +4,6 @@ const app = express();
 const cors = require('cors');
 const authorization = require('./routes/authorization.js');
 const utils = require('./routes/utils.js');
-const treefamilyRoutes = require('./routes/treefamilyRoutes.js');
 
 require('dotenv').config();
 
@@ -19,7 +18,6 @@ app.use(cors())
 // Routes
 app.use('/api/auth', authorization);
 app.use('/api/utils', utils);
-app.use('/api/tree', treefamilyRoutes);
 
 // Port d'ecoute
 const PORT = process.env.PORT || 5000;
