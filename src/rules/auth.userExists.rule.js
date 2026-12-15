@@ -7,5 +7,4 @@ exports.ensureUserExists = (user) => {
     if (!user) {
         throw invalidEmail();
     }
-    return user;
 };

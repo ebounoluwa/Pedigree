@@ -10,23 +10,37 @@ const buildUserCreatePayload = ({
     mot_de_passe,
     date_de_naissance,
     id_famille,
-}) => ({
-    nom,
-    prenom,
-    email,
-    role,
-    sexe,
-    mot_de_passe,
-    date_de_naissance,
-    id_famille,
-});
+}) => {
+    return {
+        nom,
+        prenom,
+        email,
+        role,
+        sexe,
+        mot_de_passe,
+        date_de_naissance,
+        id_famille,
+    };
+};
 
 /**
  * Assemble la représentation publique d'un utilisateur, sans mot de passe.
  */
 const buildPublicUser = (user) => {
     const { mot_de_passe, __v, ...rest } = user;
+
     return rest;
 };
 
-module.exports = { buildUserCreatePayload, buildPublicUser };
+/**
+ * Assemble le payload de rattachement d'un utilisateur à un membre.
+ */
+const buildUserMemberLinkPayload = (memberId) => {
+    return { id_membre: memberId };
+};
+
+module.exports = {
+    buildUserCreatePayload,
+    buildPublicUser,
+    buildUserMemberLinkPayload,
+};

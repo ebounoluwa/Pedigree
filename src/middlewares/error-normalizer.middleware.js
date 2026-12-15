@@ -13,6 +13,18 @@ exports.normalizeError = (err) => {
         return new AppError(MESSAGES.AUTH.EMAIL_EXISTS, HTTP_STATUS.CONFLICT, 'AUTH_EMAIL_EXISTS');
     }
 
+    if (err && err.name === 'ValidationError') {
+        return new AppError(err.message, HTTP_STATUS.BAD_REQUEST, 'VALIDATION_ERROR');
+    }
+
+    if (err && err.name === 'CastError') {
+        return new AppError(
+            MESSAGES.COMMON.VALIDATION_ERROR,
+            HTTP_STATUS.BAD_REQUEST,
+            'VALIDATION_ERROR'
+        );
+    }
+
     if (err && (err.name === 'JsonWebTokenError' || err.name === 'TokenExpiredError')) {
         return new AppError(
             MESSAGES.AUTH.INVALID_TOKEN,
@@ -23,8 +35,3 @@ exports.normalizeError = (err) => {
 
     return err;
 };
-
-/**
- * Middleware qui normalise l'erreur avant de la passer au handler.
- */
-exports.errorNormalizer = (err, req, res, next) => next(exports.normalizeError(err));
