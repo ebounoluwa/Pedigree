@@ -6,5 +6,6 @@ const repositories = require('../repositories');
  */
 exports.getFamilyTree = async (userId) => {
     const user = await helpers.findUserOrThrow(userId);
+
     return repositories.aggregateFamilyTree(user.id_famille);
 };

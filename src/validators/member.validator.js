@@ -1,19 +1,21 @@
 const Joi = require('joi');
 const { SEXES, TYPES_LIENS, MARITAL_STATUSES, RELIGIONS } = require('../constants');
 
-const optionalId = (label) =>
-    Joi.string()
+const optionalId = (label) => {
+    return Joi.string()
         .allow('', null)
         .messages({
             'string.base': `${label} doit être une chaîne de caractères`,
         });
+};
 
-const optionalString = (label) =>
-    Joi.string()
+const optionalString = (label) => {
+    return Joi.string()
         .allow('')
         .messages({
             'string.base': `${label} doit être une chaîne de caractères`,
         });
+};
 
 const memberUpdateFields = {
     nom: optionalString('Le nom'),

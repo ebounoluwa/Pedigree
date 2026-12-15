@@ -6,6 +6,7 @@ const constants = require('../constants');
  */
 exports.addMember = async (req, res) => {
     const result = await services.addMember(req.user.identity._id, req.body);
+
     res.status(constants.HTTP_STATUS.CREATED).json(result);
 };
 
@@ -14,6 +15,7 @@ exports.addMember = async (req, res) => {
  */
 exports.addUserAsMember = async (req, res) => {
     const result = await services.addUserAsMember(req.user.identity._id, req.body);
+
     res.status(constants.HTTP_STATUS.CREATED).json(result);
 };
 
@@ -22,6 +24,7 @@ exports.addUserAsMember = async (req, res) => {
  */
 exports.addAdminAsMember = async (req, res) => {
     const result = await services.addAdminAsMember(req.user.identity._id, req.body);
+
     res.status(constants.HTTP_STATUS.CREATED).json(result);
 };
 
@@ -30,6 +33,7 @@ exports.addAdminAsMember = async (req, res) => {
  */
 exports.listFamilyMembers = async (req, res) => {
     const members = await services.listFamilyMembers(req.user.identity._id);
+
     res.status(constants.HTTP_STATUS.OK).json(members);
 };
 
@@ -38,6 +42,7 @@ exports.listFamilyMembers = async (req, res) => {
  */
 exports.getMembersBySex = async (req, res) => {
     const members = await services.getMembersBySex(req.user.identity._id, req.params.sexe);
+
     res.status(constants.HTTP_STATUS.OK).json(members);
 };
 
@@ -46,6 +51,7 @@ exports.getMembersBySex = async (req, res) => {
  */
 exports.getUserMemberInfo = async (req, res) => {
     const result = await services.getUserMemberInfo(req.user.identity._id);
+
     res.status(constants.HTTP_STATUS.OK).json(result);
 };
 
@@ -54,6 +60,7 @@ exports.getUserMemberInfo = async (req, res) => {
  */
 exports.getMemberDetails = async (req, res) => {
     const result = await services.getMemberDetails(req.user.identity._id, req.params.id);
+
     res.status(constants.HTTP_STATUS.OK).json(result);
 };
 
@@ -62,6 +69,7 @@ exports.getMemberDetails = async (req, res) => {
  */
 exports.updateMember = async (req, res) => {
     const result = await services.updateMember(req.params.id, req.body);
+
     res.status(constants.HTTP_STATUS.OK).json(result);
 };
 
@@ -70,6 +78,7 @@ exports.updateMember = async (req, res) => {
  */
 exports.updateUserMemberProfile = async (req, res) => {
     const result = await services.updateUserMemberProfile(req.user.identity._id, req.body);
+
     res.status(constants.HTTP_STATUS.OK).json(result);
 };
 
@@ -78,5 +87,6 @@ exports.updateUserMemberProfile = async (req, res) => {
  */
 exports.updateAdminMemberProfile = async (req, res) => {
     const result = await services.updateAdminMemberProfile(req.user.identity._id, req.body);
+
     res.status(constants.HTTP_STATUS.OK).json(result);
 };

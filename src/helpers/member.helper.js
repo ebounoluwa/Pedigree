@@ -16,29 +16,42 @@ const OPTIONAL_MEMBER_FIELDS = [
     'signe_du_fa',
 ];
 
-const filterDefined = (data) =>
-    Object.fromEntries(Object.entries(data).filter(([, value]) => value !== undefined));
+const filterDefined = (data) => {
+    const filled = {};
+
+    Object.entries(data).forEach(([key, value]) => {
+        if (value !== undefined) {
+            filled[key] = value;
+        }
+    });
+
+    return filled;
+};
 
 const pickOptionalFields = (data) => {
     const picked = {};
-    OPTIONAL_MEMBER_FIELDS.forEach((field) => {
+
+    for (const field of OPTIONAL_MEMBER_FIELDS) {
         if (data[field] !== undefined) {
             picked[field] = data[field];
         }
-    });
+    }
+
     return picked;
 };
 
-const normalizeMemberData = (data) => ({
-    ...data,
-    nom: utils.upper(data.nom),
-    prenom: utils.upper(data.prenom),
-    groupe_sanguin: utils.upper(data.groupe_sanguin),
-    electrophorese: utils.upper(data.electrophorese),
-});
+const normalizeMemberData = (data) => {
+    return {
+        ...data,
+        nom: utils.upper(data.nom),
+        prenom: utils.upper(data.prenom),
+        groupe_sanguin: utils.upper(data.groupe_sanguin),
+        electrophorese: utils.upper(data.electrophorese),
+    };
+};
 
-const buildMemberCreateData = (normalized, user) =>
-    filterDefined({
+const buildMemberCreateData = (normalized, user) => {
+    const payload = {
         nom: normalized.nom,
         prenom: normalized.prenom,
         sexe: normalized.sexe,
@@ -48,36 +61,52 @@ const buildMemberCreateData = (normalized, user) =>
         id_user: user._id,
         id_famille: user.id_famille,
         ...pickOptionalFields(normalized),
-    });
+    };
+
+    return filterDefined(payload);
+};
 
 const findMemberRelation = (memberId) => {
     if (memberId == null) {
         return null;
     }
+
     return repositories.findMemberById(memberId, views.MEMBER_PUBLIC_VIEW);
 };
 
-const toDateString = (date) => (date ? new Date(date).toDateString() : null);
+const toDateString = (date) => {
+    if (!date) {
+        return null;
+    }
 
-const isSameIdentity = (identity, member) =>
-    identity.nom === member.nom &&
-    identity.prenom === member.prenom &&
-    toDateString(identity.date_de_naissance) === toDateString(member.date_de_naissance);
+    return new Date(date).toDateString();
+};
 
-const buildMemberCriteria = (normalized) =>
-    filterDefined({
+const isSameIdentity = (identity, member) => {
+    const sameName = identity.nom === member.nom;
+    const sameFirstName = identity.prenom === member.prenom;
+    const sameBirthDate =
+        toDateString(identity.date_de_naissance) === toDateString(member.date_de_naissance);
+
+    return sameName && sameFirstName && sameBirthDate;
+};
+
+const buildMemberCriteria = (normalized) => {
+    return filterDefined({
         nom: normalized.nom,
         prenom: normalized.prenom,
         date_de_naissance: normalized.date_de_naissance,
         groupe_sanguin: normalized.groupe_sanguin,
         electrophorese: normalized.electrophorese,
     });
+};
 
 /**
  * Prépare la création d'un membre avec détection de doublon par sexe.
  */
 exports.prepareMemberCreation = (data, user) => {
     const normalized = normalizeMemberData(data);
+
     const criteria = filterDefined({
         ...buildMemberCriteria(normalized),
         sexe: normalized.sexe,
@@ -108,8 +137,10 @@ exports.prepareAdminSelfMember = (data, user) => {
  */
 exports.prepareMemberUpdate = (data) => {
     const { type_de_lien, ...memberData } = data;
+    const memberPayload = filterDefined(memberData);
+
     return {
-        memberPayload: filterDefined(memberData),
+        memberPayload,
         type_de_lien,
     };
 };
@@ -122,7 +153,9 @@ exports.createUniqueMember = async (plan) => {
         plan.criteria,
         views.MEMBER_PUBLIC_VIEW
     );
+
     rules.ensureMemberNotExists(existing);
+
     return repositories.createMember(plan.memberPayload, views.MEMBER_PUBLIC_VIEW);
 };
 
@@ -135,7 +168,9 @@ exports.updateMemberFromPlan = async (memberId, plan) => {
         plan.memberPayload,
         views.MEMBER_PUBLIC_VIEW
     );
+
     rules.ensureMemberFound(updatedMember);
+
     return updatedMember;
 };
 
@@ -143,19 +178,18 @@ exports.updateMemberFromPlan = async (memberId, plan) => {
  * Rattache un membre à l'utilisateur courant.
  */
 exports.attachMemberToUser = async (userId, memberId) => {
-    await repositories.updateUserById(
-        userId,
-        builders.buildUserMemberLinkPayload(memberId),
-        views.USER_PUBLIC_VIEW
-    );
+    const payload = builders.buildUserMemberLinkPayload(memberId);
+
+    await repositories.updateUserById(userId, payload, views.USER_PUBLIC_VIEW);
 };
 
 /**
  * Crée le lien entre un membre et un utilisateur.
  */
 exports.createMemberLink = async (memberId, userId, typeDeLien) => {
-    const linkPayload = builders.buildMemberLinkPayload(memberId, userId, typeDeLien);
-    await repositories.createLink(linkPayload);
+    const payload = builders.buildMemberLinkPayload(memberId, userId, typeDeLien);
+
+    await repositories.createLink(payload);
 };
 
 /**
@@ -165,7 +199,9 @@ exports.updateMemberLink = async (memberId, typeDeLien) => {
     if (!typeDeLien) {
         return;
     }
+
     const updatedLink = await repositories.updateLinkTypeByMemberId(memberId, typeDeLien);
+
     rules.ensureLinkFound(updatedLink);
 };
 

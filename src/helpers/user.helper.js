@@ -8,7 +8,9 @@ const views = require('../views');
  */
 const findUserOrThrow = async (userId) => {
     const user = await repositories.findUserById(userId, views.USER_PUBLIC_VIEW);
+
     rules.ensureUserFound(user);
+
     return user;
 };
 
@@ -19,9 +21,11 @@ exports.findUserOrThrow = findUserOrThrow;
  */
 exports.prepareUserUpdate = async (data) => {
     const payload = { ...data };
+
     if (payload.mot_de_passe) {
         payload.mot_de_passe = await utils.hash(payload.mot_de_passe);
     }
+
     return payload;
 };
 
@@ -36,9 +40,12 @@ exports.resolveAdminCreator = async (userId) => {
         user.id_famille,
         views.FAMILY_OWNER_VIEW
     );
+
     rules.ensureFamilyFound(family);
 
     const creator = await repositories.findUserById(family.id_creator, views.USER_PUBLIC_VIEW);
+
     rules.ensureFamilyOwnerFound(creator);
+
     return creator;
 };

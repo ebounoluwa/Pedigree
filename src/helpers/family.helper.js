@@ -7,13 +7,16 @@ const views = require('../views');
 /**
  * Prépare les données normalisées de création d'une famille.
  */
-exports.prepareFamilyCreation = (data) =>
-    builders.buildFamilyPayload({
+exports.prepareFamilyCreation = (data) => {
+    const normalized = {
         family_name: utils.upper(data.family_name),
         ethnicity: utils.upper(data.ethnicity),
         country: utils.upper(data.country),
         village: utils.upper(data.village),
-    });
+    };
+
+    return builders.buildFamilyPayload(normalized);
+};
 
 /**
  * Retourne la famille existante ou crée la nouvelle famille.
@@ -29,6 +32,7 @@ exports.finalizeFamilyCreation = async (existingFamily, familyPayload) => {
     }
 
     const newFamille = await repositories.createFamily(familyPayload, views.FAMILY_PUBLIC_VIEW);
+
     return {
         message: constants.MESSAGES.FAMILY.CREATED,
         newFamille,

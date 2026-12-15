@@ -6,6 +6,7 @@ const constants = require('../constants');
  */
 exports.register = async (req, res) => {
     const result = await services.registerUser(req.body);
+
     res.status(constants.HTTP_STATUS.CREATED).json(result);
 };
 
@@ -14,5 +15,6 @@ exports.register = async (req, res) => {
  */
 exports.login = async (req, res) => {
     const result = await services.loginUser(req.body);
+
     res.status(constants.HTTP_STATUS.OK).json(result);
 };

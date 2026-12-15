@@ -3,25 +3,28 @@ const { Member, User, Link } = require('../models');
 /**
  * Agrège les membres, leurs relations, leur utilisateur et leur lien pour une famille.
  */
-const memberRelationLookup = (localField, as) => [
-    {
+const memberRelationLookup = (localField, as) => {
+    const lookup = {
         $lookup: {
             from: Member.collection.name,
             localField,
             foreignField: '_id',
             as,
         },
-    },
-    {
+    };
+
+    const unwind = {
         $unwind: {
             path: `$${as}`,
             preserveNullAndEmptyArrays: true,
         },
-    },
-];
+    };
 
-exports.aggregateFamilyTree = (familyId) =>
-    Member.aggregate([
+    return [lookup, unwind];
+};
+
+exports.aggregateFamilyTree = (familyId) => {
+    const pipeline = [
         { $match: { id_famille: familyId } },
         ...memberRelationLookup('id_pere', 'pere'),
         ...memberRelationLookup('id_mere', 'mere'),
@@ -58,4 +61,7 @@ exports.aggregateFamilyTree = (familyId) =>
                 'user.mot_de_passe': 0,
             },
         },
-    ]);
+    ];
+
+    return Member.aggregate(pipeline);
+};

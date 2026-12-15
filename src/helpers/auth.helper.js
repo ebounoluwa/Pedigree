@@ -9,25 +9,40 @@ const views = require('../views');
  * Prépare les données d'inscription : normalisation, hash, rôle et famille.
  */
 exports.prepareRegistration = async (data) => {
-    const familyId = data.idFamille || (data.newFamille && data.newFamille._id);
-    const family = familyId
-        ? await repositories.findFamilyById(familyId, views.FAMILY_PUBLIC_VIEW)
-        : null;
+    let familyId = data.idFamille;
+
+    if (!familyId && data.newFamille) {
+        familyId = data.newFamille._id;
+    }
+
+    let family = null;
+
+    if (familyId) {
+        family = await repositories.findFamilyById(familyId, views.FAMILY_PUBLIC_VIEW);
+    }
+
     rules.ensureFamilyFound(family);
 
     const famOwner = !family.id_creator;
+    const role = famOwner ? ROLES.ADMIN : ROLES.USER;
+    const hashedPassword = await utils.hash(data.mot_de_passe);
+
     const userPayload = builders.buildUserCreatePayload({
         nom: utils.upper(data.nom),
         prenom: utils.upper(data.prenom),
         email: data.email,
-        role: famOwner ? ROLES.ADMIN : ROLES.USER,
+        role,
         sexe: data.sexe,
-        mot_de_passe: await utils.hash(data.mot_de_passe),
+        mot_de_passe: hashedPassword,
         date_de_naissance: data.date_de_naissance,
         id_famille: family._id,
     });
 
-    return { fam_owner: famOwner, userPayload, familyId: family._id };
+    return {
+        fam_owner: famOwner,
+        userPayload,
+        familyId: family._id,
+    };
 };
 
 /**

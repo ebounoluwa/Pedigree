@@ -9,9 +9,12 @@ const views = require('../views');
  */
 exports.addMember = async (userId, data) => {
     const user = await helpers.findUserOrThrow(userId);
+
     const plan = helpers.prepareMemberCreation(data, user);
     const member = await helpers.createUniqueMember(plan);
+
     await helpers.createMemberLink(member._id, userId, plan.type_de_lien);
+
     return { message: constants.MESSAGES.MEMBER.CREATED };
 };
 
@@ -20,10 +23,13 @@ exports.addMember = async (userId, data) => {
  */
 exports.addUserAsMember = async (userId, data) => {
     const user = await helpers.findUserOrThrow(userId);
+
     const plan = helpers.prepareMemberCreation(data, user);
     const member = await helpers.createUniqueMember(plan);
+
     await helpers.attachMemberToUser(userId, member._id);
     await helpers.createMemberLink(member._id, userId, plan.type_de_lien);
+
     return { message: constants.MESSAGES.MEMBER.ADDED };
 };
 
@@ -32,9 +38,12 @@ exports.addUserAsMember = async (userId, data) => {
  */
 exports.addAdminAsMember = async (userId, data) => {
     const user = await helpers.findUserOrThrow(userId);
+
     const plan = helpers.prepareAdminSelfMember(data, user);
     const member = await helpers.createUniqueMember(plan);
+
     await helpers.attachMemberToUser(userId, member._id);
+
     return { message: constants.MESSAGES.MEMBER.ADDED };
 };
 
@@ -43,6 +52,7 @@ exports.addAdminAsMember = async (userId, data) => {
  */
 exports.listFamilyMembers = async (userId) => {
     const user = await helpers.findUserOrThrow(userId);
+
     return repositories.findMembersByFamilyId(user.id_famille, views.MEMBER_PUBLIC_VIEW);
 };
 
@@ -51,6 +61,7 @@ exports.listFamilyMembers = async (userId) => {
  */
 exports.getMembersBySex = async (userId, sexe) => {
     const user = await helpers.findUserOrThrow(userId);
+
     return repositories.findMembersBySexAndFamily(sexe, user.id_famille, views.MEMBER_PUBLIC_VIEW);
 };
 
@@ -59,11 +70,17 @@ exports.getMembersBySex = async (userId, sexe) => {
  */
 exports.getUserMemberInfo = async (userId) => {
     const user = await helpers.findUserOrThrow(userId);
+
     const member = await repositories.findMemberById(user.id_membre, views.MEMBER_PUBLIC_VIEW);
+
     rules.ensureMemberInfoFound(member);
 
     const details = await helpers.buildMemberDetails(member, user);
-    return { message: constants.MESSAGES.MEMBER.FOUND, details };
+
+    return {
+        message: constants.MESSAGES.MEMBER.FOUND,
+        details,
+    };
 };
 
 /**
@@ -71,11 +88,16 @@ exports.getUserMemberInfo = async (userId) => {
  */
 exports.getMemberDetails = async (requesterId, memberId) => {
     const member = await repositories.findMemberById(memberId, views.MEMBER_PUBLIC_VIEW);
+
     rules.ensureMemberFound(member);
 
     const requester = await helpers.findUserOrThrow(requesterId);
     const details = await helpers.buildMemberDetails(member, requester);
-    return { message: constants.MESSAGES.MEMBER.FOUND, data: details };
+
+    return {
+        message: constants.MESSAGES.MEMBER.FOUND,
+        data: details,
+    };
 };
 
 /**
@@ -84,8 +106,13 @@ exports.getMemberDetails = async (requesterId, memberId) => {
 exports.updateMember = async (memberId, data) => {
     const plan = helpers.prepareMemberUpdate(data);
     const updatedMember = await helpers.updateMemberFromPlan(memberId, plan);
+
     await helpers.updateMemberLink(memberId, plan.type_de_lien);
-    return { message: constants.MESSAGES.MEMBER.UPDATED, member_info: updatedMember };
+
+    return {
+        message: constants.MESSAGES.MEMBER.UPDATED,
+        member_info: updatedMember,
+    };
 };
 
 /**
@@ -93,9 +120,12 @@ exports.updateMember = async (memberId, data) => {
  */
 exports.updateUserMemberProfile = async (userId, data) => {
     const user = await helpers.findUserOrThrow(userId);
+
     const plan = helpers.prepareMemberUpdate(data);
+
     await helpers.updateMemberFromPlan(user.id_membre, plan);
     await helpers.updateMemberLink(user.id_membre, plan.type_de_lien);
+
     return { message: constants.MESSAGES.MEMBER.PROFILE_UPDATED };
 };
 
@@ -104,7 +134,10 @@ exports.updateUserMemberProfile = async (userId, data) => {
  */
 exports.updateAdminMemberProfile = async (userId, data) => {
     const user = await helpers.findUserOrThrow(userId);
+
     const plan = helpers.prepareMemberUpdate(data);
+
     await helpers.updateMemberFromPlan(user.id_membre, plan);
+
     return { message: constants.MESSAGES.MEMBER.PROFILE_UPDATED };
 };

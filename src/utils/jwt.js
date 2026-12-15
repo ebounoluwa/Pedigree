@@ -21,4 +21,6 @@ exports.generateToken = (identity) => {
 /**
  * Vérifie un jeton JWT et renvoie son contenu décodé.
  */
-exports.verifyToken = (token) => jwt.verify(token, process.env.JWT_SECRET);
+exports.verifyToken = (token) => {
+    return jwt.verify(token, process.env.JWT_SECRET);
+};

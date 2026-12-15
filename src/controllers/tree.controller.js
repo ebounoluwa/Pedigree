@@ -6,5 +6,6 @@ const constants = require('../constants');
  */
 exports.getFamilyTree = async (req, res) => {
     const tree = await services.getFamilyTree(req.user.identity._id);
+
     res.status(constants.HTTP_STATUS.OK).json(tree);
 };
