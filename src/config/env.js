@@ -1,5 +1,5 @@
 const Joi = require('joi');
-require('dotenv').config({ quiet: true });
+require('dotenv/config');
 
 const schema = Joi.object({
     NODE_ENV: Joi.string().valid('development', 'test', 'production').default('development'),
