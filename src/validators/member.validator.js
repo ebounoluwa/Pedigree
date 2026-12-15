@@ -99,8 +99,6 @@ exports.createMemberSchema = Joi.object({
             'any.only': `Le type de lien doit être ${TYPES_LIENS.join(', ')}`,
             'string.base': `Le type de lien doit être ${TYPES_LIENS.join(', ')}`,
         }),
-}).messages({
-    'object.unknown': "Le champ {{#label}} n'est pas autorisé",
 });
 
 exports.addAdminAsMemberSchema = Joi.object({
@@ -137,14 +135,10 @@ exports.addAdminAsMemberSchema = Joi.object({
         }),
     groupe_sanguin: optionalString('Le groupe sanguin'),
     electrophorese: optionalString("L'électrophorèse"),
-}).messages({
-    'object.unknown': "Le champ {{#label}} n'est pas autorisé",
 });
 
 exports.updateMemberSchema = Joi.object({
     ...memberUpdateFields,
-}).messages({
-    'object.unknown': "Le champ {{#label}} n'est pas autorisé",
 });
 
 exports.memberIdParamsSchema = Joi.object({

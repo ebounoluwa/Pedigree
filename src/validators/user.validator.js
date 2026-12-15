@@ -46,7 +46,6 @@ exports.updateUserSchema = Joi.object({
     .min(1)
     .messages({
         'object.min': 'Au moins un champ doit être fourni pour la modification',
-        'object.unknown': "Le champ {{#label}} n'est pas autorisé",
     });
 
 exports.updateUserParamsSchema = Joi.object({

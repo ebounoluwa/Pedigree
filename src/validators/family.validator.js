@@ -21,6 +21,4 @@ exports.createFamilySchema = Joi.object({
         'string.empty': 'Votre village est requis pour plus de précision',
         'string.base': 'Votre village est requis pour plus de précision',
     }),
-}).messages({
-    'object.unknown': "Le champ {{#label}} n'est pas autorisé",
 });
