@@ -17,9 +17,11 @@ if (error) {
 /**
  * Expose la configuration technique validée au démarrage.
  */
-module.exports = {
+const env = {
     nodeEnv: value.NODE_ENV,
     port: value.PORT,
     mongoUri: value.MONGO_URI,
     jwtSecret: value.JWT_SECRET,
 };
+
+module.exports = { env };
