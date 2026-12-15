@@ -8,7 +8,6 @@ const app = express();
 app.use(express.json());
 app.use(cors());
 
-// Nouvelle architecture (tranche auth)
 app.use('/api', routes);
 
 app.use(notFound);

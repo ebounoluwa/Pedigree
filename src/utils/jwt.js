@@ -1,14 +1,21 @@
 const jwt = require('jsonwebtoken');
 
+const TOKEN_EXPIRATION = '12h';
+
 /**
  * Génère un jeton JWT signé pour l'identité fournie.
  */
 exports.generateToken = (identity) => {
-    const token = jwt.sign({ identity }, process.env.JWT_SECRET, { expiresIn: '12h' });
-    const expirationTime = new Date();
-    expirationTime.setHours(expirationTime.getHours() + 12);
+    const token = jwt.sign({ identity }, process.env.JWT_SECRET, {
+        expiresIn: TOKEN_EXPIRATION,
+    });
+    const decoded = jwt.decode(token);
 
-    return { token, expiresIn: '12h', expirationTime };
+    return {
+        token,
+        expiresIn: TOKEN_EXPIRATION,
+        expirationTime: new Date(decoded.exp * 1000),
+    };
 };
 
 /**
