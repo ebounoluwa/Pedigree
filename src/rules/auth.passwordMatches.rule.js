@@ -7,5 +7,4 @@ exports.ensurePasswordMatches = (isMatch) => {
     if (!isMatch) {
         throw invalidPassword();
     }
-    return true;
 };

@@ -7,5 +7,4 @@ exports.ensureMemberInfoFound = (member) => {
     if (!member) {
         throw memberInfoNotFound();
     }
-    return member;
 };

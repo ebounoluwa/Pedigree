@@ -7,5 +7,4 @@ exports.ensureMemberNotExists = (member) => {
     if (member) {
         throw memberAlreadyExists();
     }
-    return true;
 };

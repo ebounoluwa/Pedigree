@@ -7,5 +7,4 @@ exports.ensureLinkFound = (link) => {
     if (!link) {
         throw memberLinkNotFound();
     }
-    return link;
 };

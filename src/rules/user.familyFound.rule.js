@@ -7,5 +7,4 @@ exports.ensureFamilyFound = (family) => {
     if (!family) {
         throw familyNotFound();
     }
-    return family;
 };

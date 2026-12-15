@@ -7,5 +7,4 @@ exports.ensureFamilyOwnerFound = (owner) => {
     if (!owner) {
         throw familyOwnerNotFound();
     }
-    return owner;
 };

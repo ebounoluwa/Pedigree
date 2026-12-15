@@ -7,5 +7,4 @@ exports.ensureUserFound = (user) => {
     if (!user) {
         throw userNotFound();
     }
-    return user;
 };
