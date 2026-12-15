@@ -35,8 +35,3 @@ exports.normalizeError = (err) => {
 
     return err;
 };
-
-/**
- * Middleware qui normalise l'erreur avant de la passer au handler.
- */
-exports.errorNormalizer = (err, req, res, next) => next(exports.normalizeError(err));

@@ -7,7 +7,7 @@ exports.authorize =
     (...roles) =>
     (req, res, next) => {
         const role = req.user && req.user.identity && req.user.identity.role;
-        if (!role || !roles.includes(role)) {
+        if (!roles.includes(role)) {
             return next(errors.forbidden());
         }
         return next();

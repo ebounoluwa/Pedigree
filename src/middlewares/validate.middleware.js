@@ -9,7 +9,6 @@ exports.validate =
     (req, res, next) => {
         const { error, value } = schema.validate(req[source], {
             abortEarly: false,
-            stripUnknown: false,
         });
 
         if (error) {
