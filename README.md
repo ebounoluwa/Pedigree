@@ -4,8 +4,7 @@ API REST de gestion et de visualisation d'arbres généalogiques familiaux. Le p
 permet de centraliser les informations d'une famille, de rattacher des utilisateurs à
 des membres et de reconstituer les liens de parenté.
 
-Le dépôt contient le backend **Express / MongoDB** et le client **React / Vite** dans
-le dossier [`client/`](./client).
+Ce dépôt contient uniquement le backend **Express / MongoDB** de Pedigree.
 
 ## 🗂 Sommaire
 
@@ -28,7 +27,7 @@ le dossier [`client/`](./client).
 - [Documentation](#-documentation)
 - [Workflow de contribution](#-workflow-de-contribution)
 - [État actuel et pistes d'amélioration](#-état-actuel-et-pistes-damélioration)
-- [Licence](#-licence)
+- [Licence et utilisation](#-licence-et-utilisation)
 
 ## 🧭 Présentation
 
@@ -40,7 +39,7 @@ Elle permet à une famille de disposer d'un espace numérique commun pour :
 - consulter la liste des membres et l'arbre généalogique ;
 - distinguer les droits d'un administrateur de ceux d'un utilisateur simple.
 
-Le backend expose une API REST consommée par le client React. Il gère l'authentification,
+Le backend expose une API REST destinée aux applications clientes. Il gère l'authentification,
 les autorisations, les règles métier, la persistance MongoDB et la construction de l'arbre
 généalogique.
 
@@ -64,7 +63,7 @@ Mongoose. Il a progressivement été réorganisé en couches afin de :
 - réduire la duplication, notamment dans les flux d'ajout de membres ;
 - isoler la logique métier de la couche HTTP ;
 - centraliser l'accès aux données ;
-- conserver les URL et les formats de réponse attendus par le client existant.
+- conserver les URL et les formats de réponse attendus par les clients existants.
 
 ## 🎯 Objectifs
 
@@ -81,7 +80,7 @@ Mongoose. Il a progressivement été réorganisé en couches afin de :
 
 ### 🛠 Objectifs techniques
 
-- Fournir une API REST claire et stable pour le client.
+- Fournir une API REST claire et stable pour les clients.
 - Séparer les responsabilités selon une architecture en couches.
 - N'autoriser Mongoose que dans la couche `repositories`.
 - Valider systématiquement les entrées avec Joi.
@@ -165,18 +164,6 @@ d'appartenance.
 | Argon2id | Hachage des mots de passe |
 | Prettier | Formatage du code |
 | Nodemon | Rechargement en développement |
-| Concurrently | Lancement simultané du serveur et du client |
-
-### 💻 Client
-
-| Technologie | Usage |
-| --- | --- |
-| React 18 | Interface utilisateur |
-| Vite | Serveur de développement et build |
-| React Router 7 | Navigation |
-| Axios | Appels HTTP |
-| MUI / React Bootstrap | Composants d'interface |
-| GoJS | Visualisation de l'arbre généalogique |
 
 ## 🏗 Architecture
 
@@ -240,7 +227,6 @@ Exemple pour une inscription :
 
 ```text
 Pedigree/
-├── client/                 # Front React / Vite
 ├── docs/                   # Documentation technique
 ├── src/
 │   ├── app.js              # Configuration Express, sans écoute du port
@@ -268,8 +254,7 @@ Pedigree/
 
 ## 📦 Prérequis
 
-- **Node.js 22 ou supérieur** : requis par `concurrently` 10 ; Mongoose 9 exige au minimum
-  Node 20.19.
+- **Node.js 22 ou supérieur** : Mongoose 9 exige au minimum Node 20.19.
 - **npm**.
 - Une instance **MongoDB** accessible, locale ou distante.
 
@@ -285,10 +270,6 @@ npm --version
 Depuis la racine du dépôt :
 
 ```bash
-# Installer le backend et le client
-npm run install:all
-
-# Ou installer uniquement le backend
 npm install
 ```
 
@@ -318,17 +299,11 @@ Le fichier `.env` est ignoré par Git. Ne jamais versionner de secret.
 ## 🚦 Démarrage
 
 ```bash
-# Serveur + client en développement
+# Serveur en développement, avec rechargement automatique
 npm run dev
 
-# Serveur uniquement, avec rechargement automatique
-npm run dev:server
-
-# Serveur + client
-npm run start
-
-# Serveur uniquement
-npm run start:server
+# Serveur en production
+npm start
 ```
 
 Le serveur écoute par défaut sur `http://localhost:5000`. Les routes sont préfixées par
@@ -338,17 +313,11 @@ Le serveur écoute par défaut sur `http://localhost:5000`. Les routes sont pré
 
 | Commande | Description |
 | --- | --- |
-| `npm run install:all` | Installe les dépendances du backend et du client |
-| `npm run dev` | Lance le serveur et le client en développement |
-| `npm run dev:server` | Lance le serveur avec `nodemon` |
-| `npm run dev:client` | Lance le client Vite |
-| `npm run start` | Lance le serveur et le client |
-| `npm run start:server` | Lance le serveur avec `node` |
-| `npm run start:client` | Lance le client |
-| `npm run build` | Compile le client |
+| `npm run dev` | Lance le serveur avec `nodemon` |
+| `npm start` | Lance le serveur avec `node` |
 | `npm run format` | Formate le backend avec Prettier |
 | `npm run format:check` | Vérifie le formatage sans modifier les fichiers |
-| `npm run test` | Emplacement réservé aux tests automatisés |
+| `npm test` | Emplacement réservé aux tests automatisés |
 
 ## 🔌 API
 
@@ -531,7 +500,7 @@ Règles recommandées :
 1. Créer une branche par sujet depuis `develop`.
 2. Garder un commit par sujet cohérent.
 3. Respecter les frontières entre couches.
-4. Ne pas modifier les URL ni les formats de réponse sans mise à jour du client.
+4. Ne pas modifier les URL ni les formats de réponse sans mise à jour des clients.
 5. Lancer `npm run format:check` avant de committer.
 6. Vérifier `npm audit` après toute modification de dépendances.
 7. Documenter les changements d'API dans ce README ou dans `api_doc`.
@@ -539,7 +508,7 @@ Règles recommandées :
 ## 🗺 État actuel et pistes d'amélioration
 
 Le backend est fonctionnel et organisé en couches. Les URL publiques et les formats de
-réponse du client existant sont conservés.
+réponse des clients existants sont conservés.
 
 Pistes envisagées :
 
