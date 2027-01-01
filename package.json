@@ -4,14 +4,8 @@
   "private": true,
   "main": "server.js",
   "scripts": {
-    "install:all": "npm install && npm --prefix client install",
-    "dev": "concurrently -k -n server,client -c blue,green \"npm run dev:server\" \"npm run dev:client\"",
-    "start": "concurrently -k -n server,client -c blue,green \"npm run start:server\" \"npm run start:client\"",
-    "dev:server": "nodemon server.js",
-    "dev:client": "npm --prefix client run dev",
-    "start:server": "node server.js",
-    "start:client": "npm --prefix client run start",
-    "build": "npm --prefix client run build",
+    "dev": "nodemon server.js",
+    "start": "node server.js",
     "test": "echo \"Error: no test specified\" && exit 1",
     "format": "prettier --write \"src/**/*.js\" \"server.js\"",
     "format:check": "prettier --check \"src/**/*.js\" \"server.js\""
@@ -30,7 +24,6 @@
     "mongoose": "^9.13.5"
   },
   "devDependencies": {
-    "concurrently": "^10.1.0",
     "nodemon": "3.1.11",
     "prettier": "^3.10.3"
   }
