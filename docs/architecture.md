@@ -224,7 +224,7 @@ Si une réponse touche plusieurs couches, un fichier mélange probablement des r
 ## Arborescence du serveur
 
 ```text
-Pedigree-backend/
+Pedigree/
 ├── client/                         # Front React / Vite
 ├── docs/
 │   ├── README.md                   # Index de la documentation
