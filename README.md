@@ -10,6 +10,7 @@ le dossier [`client/`](./client).
 ## 🗂 Sommaire
 
 - [Présentation](#-présentation)
+- [Auteurs](#-auteurs)
 - [Contexte](#-contexte)
 - [Objectifs](#-objectifs)
 - [Fonctionnalités](#-fonctionnalités)
@@ -42,6 +43,12 @@ Elle permet à une famille de disposer d'un espace numérique commun pour :
 Le backend expose une API REST consommée par le client React. Il gère l'authentification,
 les autorisations, les règles métier, la persistance MongoDB et la construction de l'arbre
 généalogique.
+
+## 👥 Auteurs
+
+Projet réalisé en binôme par **Aristide GBOHAÏDA** et **Cyr KOTY** dans le cadre d'un stage académique en 2024.
+
+Ce dépôt est publié à titre de démonstration et de portfolio. Le code est fourni en consultation uniquement : **tous droits réservés**. Toute réutilisation, modification, distribution ou exploitation commerciale nécessite l'autorisation écrite préalable des auteurs. Voir [`NOTICE`](./NOTICE).
 
 ## 🌍 Contexte
 
@@ -232,7 +239,7 @@ Exemple pour une inscription :
 ## 📁 Arborescence
 
 ```text
-Pedigree-backend/
+Pedigree/
 ├── client/                 # Front React / Vite
 ├── docs/                   # Documentation technique
 ├── src/
@@ -543,6 +550,8 @@ Pistes envisagées :
 - renforcer la gestion des conflits lors de la première inscription à une famille ;
 - ajouter une journalisation structurée et un suivi des erreurs en production.
 
-## 📄 Licence
+## 📄 Licence et utilisation
 
-Le projet est déclaré sous licence **ISC** dans `package.json`.
+Projet réalisé en binôme par **Aristide GBOHAÏDA** et **Cyr KOTY** dans le cadre d'un stage académique en 2024.
+
+Ce dépôt est publié à titre de démonstration et de portfolio. Le code est fourni en consultation uniquement : **tous droits réservés**. Toute réutilisation, modification, distribution ou exploitation commerciale nécessite l'autorisation écrite préalable des auteurs. Voir [`NOTICE`](./NOTICE).
